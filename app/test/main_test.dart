@@ -2,10 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:spoiled_supper_lotto_game/card_images.dart';
 import 'package:spoiled_supper_lotto_game/card_images_data.dart';
+import 'package:spoiled_supper_lotto_game/game_scope.dart';
 import 'package:spoiled_supper_lotto_game/game_screen.dart';
 import 'package:spoiled_supper_lotto_game/home_screen.dart';
 import 'package:spoiled_supper_lotto_game/main.dart';
 import 'package:spoiled_supper_lotto_game/setup_screen.dart';
+import 'package:spoiled_supper_lotto_game/win_screen.dart';
 
 void main() {
   group(
@@ -53,6 +55,50 @@ void main() {
             tester.widget<GameScreen>(find.byType(GameScreen)).playerNames,
             ['Sam', 'Player 2'],
           );
+        },
+      );
+
+      testWidgets(
+        'replaces the game screen with the win screen once a player has won',
+        (tester) async {
+          await tester.pumpWidget(const MyApp());
+          await tester.tap(find.widgetWithText(FilledButton, 'Play'));
+          await tester.pumpAndSettle();
+          await tester
+              .ensureVisible(find.widgetWithText(FilledButton, 'Start'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+          await tester.pumpAndSettle();
+          final notifier =
+              tester.widget<GameScope>(find.byType(GameScope)).notifier!;
+          final game = notifier.game;
+
+          // Plays the game out, placing each card that can be placed.
+          while (!game.isGameOver) {
+            if (game.canDrawFromDrawPile) {
+              notifier.drawFromDrawPile();
+            } else {
+              notifier.drawFromDiscardPile();
+            }
+
+            if (game.canPlaceDrawnCard) {
+              notifier.placeDrawnCard();
+            } else {
+              notifier.discardDrawnCard();
+            }
+          }
+          await tester.pumpAndSettle();
+
+          expect(
+            tester.widget<WinScreen>(find.byType(WinScreen)).winner,
+            same(game.winner),
+          );
+          expect(find.byType(GameScreen), findsNothing);
+
+          await tester.pageBack();
+          await tester.pumpAndSettle();
+
+          expect(find.byType(SetupScreen), findsOneWidget);
         },
       );
 

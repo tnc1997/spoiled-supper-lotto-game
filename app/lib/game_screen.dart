@@ -13,6 +13,8 @@ import 'table.dart';
 /// The screen for playing a new Pass & Play game between players with the
 /// names given, which sets up the game and exposes it through a [GameScope]
 /// to the widgets below it.
+///
+/// Once a player has won, it calls [onWin], e.g. to show a `WinScreen`.
 class GameScreen extends StatefulWidget {
   /// The names of the players, in turn order.
   final List<String> playerNames;
@@ -21,9 +23,19 @@ class GameScreen extends StatefulWidget {
   /// different game each time.
   final Random? random;
 
+  /// Called once, when a player wins, with the [engine.Player] who won, or
+  /// `null` to stay on this screen, which then shows who has won.
+  final void Function(engine.Player winner)? onWin;
+
   /// Shows a new game between players named [playerNames], in turn order,
-  /// with the deck shuffled by [random].
-  const GameScreen({super.key, required this.playerNames, this.random});
+  /// with the deck shuffled by [random], calling [onWin] once a player has
+  /// won.
+  const GameScreen({
+    super.key,
+    required this.playerNames,
+    this.random,
+    this.onWin,
+  });
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -49,13 +61,23 @@ class _GameScreenState extends State<GameScreen> {
         [for (final name in widget.playerNames) engine.Player(name: name)],
         random: widget.random,
       ),
-    );
+    )..addListener(_handleMove);
   }
 
   @override
   void dispose() {
     _notifier.dispose();
     super.dispose();
+  }
+
+  /// Calls [GameScreen.onWin] after the move that wins the game, which is
+  /// the last move, since no move can be made once the game is over.
+  void _handleMove() {
+    final winner = _notifier.game.winner;
+
+    if (winner != null) {
+      widget.onWin?.call(winner);
+    }
   }
 
   @override
