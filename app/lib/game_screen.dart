@@ -8,7 +8,6 @@ import 'drawn_card_actions.dart';
 import 'game_notifier.dart';
 import 'game_scope.dart';
 import 'heading.dart';
-import 'played_card.dart';
 import 'table.dart';
 
 /// The screen for playing a new Pass & Play game between players with the
@@ -24,10 +23,9 @@ class GameScreen extends StatefulWidget {
   /// different game each time.
   final Random? random;
 
-  /// Called once, when a player wins, with the [engine.Player] who won and
-  /// the card that won the game, or `null` to stay on this screen, which
-  /// then shows who has won.
-  final void Function(engine.Player winner, PlayedCard? winningCard)? onWin;
+  /// Called once, when a player wins, with the [engine.Player] who won, or
+  /// `null` to stay on this screen, which then shows who has won.
+  final void Function(engine.Player winner)? onWin;
 
   /// Shows a new game between players named [playerNames], in turn order,
   /// with the deck shuffled by [random], calling [onWin] once a player has
@@ -78,7 +76,7 @@ class _GameScreenState extends State<GameScreen> {
     final winner = _notifier.game.winner;
 
     if (winner != null) {
-      widget.onWin?.call(winner, _notifier.playedCards.lastOrNull);
+      widget.onWin?.call(winner);
     }
   }
 

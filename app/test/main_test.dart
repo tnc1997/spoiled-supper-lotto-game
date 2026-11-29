@@ -89,10 +89,10 @@ void main() {
           }
           await tester.pumpAndSettle();
 
-          final winScreen = tester.widget<WinScreen>(find.byType(WinScreen));
-
-          expect(winScreen.winner, same(game.winner));
-          expect(winScreen.winningCard, same(notifier.playedCards.last));
+          expect(
+            tester.widget<WinScreen>(find.byType(WinScreen)).winner,
+            same(game.winner),
+          );
           expect(find.byType(GameScreen), findsNothing);
 
           await tester.pageBack();

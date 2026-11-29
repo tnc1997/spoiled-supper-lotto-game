@@ -14,7 +14,6 @@ import 'package:spoiled_supper_lotto_game/game_notifier.dart';
 import 'package:spoiled_supper_lotto_game/game_scope.dart';
 import 'package:spoiled_supper_lotto_game/game_screen.dart';
 import 'package:spoiled_supper_lotto_game/plate.dart';
-import 'package:spoiled_supper_lotto_game/played_card.dart';
 
 void main() {
   group(
@@ -172,17 +171,15 @@ void main() {
       );
 
       testWidgets(
-        'calls onWin once, with the winner and the winning card',
+        'calls onWin once, with the winner',
         (tester) async {
-          final wins = <(engine.Player, PlayedCard?)>[];
+          final winners = <engine.Player>[];
           await tester.pumpWidget(
             MaterialApp(
               home: GameScreen(
                 playerNames: const ['Sam', 'Alex'],
                 random: Random(1),
-                onWin: (winner, winningCard) {
-                  wins.add((winner, winningCard));
-                },
+                onWin: winners.add,
               ),
             ),
           );
@@ -191,9 +188,8 @@ void main() {
           playOut(notifier);
           await tester.pump();
 
-          expect(wins, hasLength(1));
-          expect(wins.single.$1, same(notifier.game.winner));
-          expect(wins.single.$2, same(notifier.playedCards.last));
+          expect(winners, hasLength(1));
+          expect(winners.single, same(notifier.game.winner));
         },
       );
 

@@ -54,16 +54,13 @@ class MyApp extends StatelessWidget {
                               builder: (context) {
                                 return GameScreen(
                                   playerNames: playerNames,
-                                  onWin: (winner, winningCard) {
+                                  onWin: (winner) {
                                     // Replaces the finished game, so that
                                     // going back returns to the setup screen.
                                     Navigator.of(context).pushReplacement(
                                       MaterialPageRoute<void>(
                                         builder: (context) {
-                                          return WinScreen(
-                                            winner: winner,
-                                            winningCard: winningCard,
-                                          );
+                                          return WinScreen(winner: winner);
                                         },
                                       ),
                                     );
