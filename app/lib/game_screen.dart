@@ -9,10 +9,11 @@ import 'game_notifier.dart';
 import 'game_scope.dart';
 import 'heading.dart';
 import 'table.dart';
+import 'win_screen.dart';
 
 /// The screen for playing a new Pass & Play game between players with the
 /// names given, which sets up the game and exposes it through a [GameScope]
-/// to the widgets below it.
+/// to the widgets below it, and shows a [WinScreen] once a player has won.
 class GameScreen extends StatefulWidget {
   /// The names of the players, in turn order.
   final List<String> playerNames;
@@ -62,34 +63,38 @@ class _GameScreenState extends State<GameScreen> {
   Widget build(BuildContext context) {
     return GameScope(
       notifier: _notifier,
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Pass & Play')),
-        body: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Builder(
-            builder: (context) {
-              final notifier = GameScope.of(context);
-              final game = notifier.game;
-              final player = game.currentPlayer;
-              final lastPlayedCard = notifier.playedCards.lastOrNull;
+      child: Builder(
+        builder: (context) {
+          final notifier = GameScope.of(context);
+          final game = notifier.game;
+          final winner = game.winner;
 
-              return Column(
+          if (winner != null) {
+            return WinScreen(winner: winner);
+          }
+
+          final player = game.currentPlayer;
+          final lastPlayedCard = notifier.playedCards.lastOrNull;
+
+          return Scaffold(
+            appBar: AppBar(title: const Text('Pass & Play')),
+            body: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
                 spacing: 24,
                 children: [
-                  // Announces each card played, then whose turn it is, or
-                  // who has won, to a screen reader, in one live region,
-                  // since a screen reader may only hear the last of two live
-                  // regions that change at once. The card played is part of
-                  // the heading, for the same reason.
+                  // Announces each card played, then whose turn it is, to a
+                  // screen reader, in one live region, since a screen reader
+                  // may only hear the last of two live regions that change
+                  // at once. The card played is part of the heading, for the
+                  // same reason.
                   Semantics(
                     liveRegion: true,
                     label: lastPlayedCard == null
                         ? null
                         : '${lastPlayedCard.description}.',
                     child: Heading(
-                      game.isGameOver
-                          ? '${player.name} wins!'
-                          : "${player.name}'s turn",
+                      "${player.name}'s turn",
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
                   ),
@@ -111,10 +116,10 @@ class _GameScreenState extends State<GameScreen> {
                   // table, so that they're easy to tap.
                   const DrawnCardActions(),
                 ],
-              );
-            },
-          ),
-        ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }

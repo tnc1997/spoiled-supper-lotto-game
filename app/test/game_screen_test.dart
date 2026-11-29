@@ -13,6 +13,7 @@ import 'package:spoiled_supper_lotto_game/game_notifier.dart';
 import 'package:spoiled_supper_lotto_game/game_scope.dart';
 import 'package:spoiled_supper_lotto_game/game_screen.dart';
 import 'package:spoiled_supper_lotto_game/plate.dart';
+import 'package:spoiled_supper_lotto_game/win_screen.dart';
 
 void main() {
   group(
@@ -120,7 +121,7 @@ void main() {
       );
 
       testWidgets(
-        'announces the winning card played, then who has won',
+        'shows the win screen once a player has won',
         (tester) async {
           await tester.pumpWidget(
             MaterialApp(
@@ -148,17 +149,12 @@ void main() {
             }
           }
           await tester.pump();
-          final winner = game.winner!.name;
 
           expect(
-            tester.getSemantics(find.text('$winner wins!')),
-            matchesSemantics(
-              label: '${notifier.playedCards.last.description}.\n'
-                  '$winner wins!',
-              isHeader: true,
-              isLiveRegion: true,
-            ),
+            tester.widget<WinScreen>(find.byType(WinScreen)).winner,
+            same(game.winner),
           );
+          expect(find.byType(Plate), findsNothing);
         },
       );
 
