@@ -55,18 +55,18 @@ void main() {
         'announces the winning card before the winner',
         (tester) async {
           final sam = engine.Player(name: 'Sam');
-          const cake = engine.Card(
+          const jelly = engine.Card(
             id: '1',
             type: engine.CardType.standard,
             category: engine.Category.dessert,
-            name: 'Cake',
+            name: 'Jelly',
           );
 
           await pumpWinScreen(
             tester,
             winningCard: PlayedCard(
               player: sam,
-              card: cake,
+              card: jelly,
               play: DrawnCardPlay.place,
             ),
           );
@@ -74,7 +74,7 @@ void main() {
           expect(
             tester.getSemantics(find.text('Sam wins!')),
             matchesSemantics(
-              label: 'Sam placed Cake.\nSam wins!',
+              label: 'Sam placed Jelly.\nSam wins!',
               isHeader: true,
               isLiveRegion: true,
             ),
