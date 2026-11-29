@@ -5,6 +5,7 @@ import 'card_images.dart';
 import 'game_screen.dart';
 import 'home_screen.dart';
 import 'setup_screen.dart';
+import 'win_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -51,7 +52,23 @@ class MyApp extends StatelessWidget {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (context) {
-                                return GameScreen(playerNames: playerNames);
+                                return GameScreen(
+                                  playerNames: playerNames,
+                                  onWin: (winner, winningCard) {
+                                    // Replaces the finished game, so that
+                                    // going back returns to the setup screen.
+                                    Navigator.of(context).pushReplacement(
+                                      MaterialPageRoute<void>(
+                                        builder: (context) {
+                                          return WinScreen(
+                                            winner: winner,
+                                            winningCard: winningCard,
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                );
                               },
                             ),
                           );

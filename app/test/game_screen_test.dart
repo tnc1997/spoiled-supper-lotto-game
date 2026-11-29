@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
 import 'package:spoiled_supper_lotto_game/action_log.dart';
 import 'package:spoiled_supper_lotto_game/card_frame.dart';
@@ -13,7 +14,7 @@ import 'package:spoiled_supper_lotto_game/game_notifier.dart';
 import 'package:spoiled_supper_lotto_game/game_scope.dart';
 import 'package:spoiled_supper_lotto_game/game_screen.dart';
 import 'package:spoiled_supper_lotto_game/plate.dart';
-import 'package:spoiled_supper_lotto_game/win_screen.dart';
+import 'package:spoiled_supper_lotto_game/played_card.dart';
 
 void main() {
   group(
@@ -22,6 +23,26 @@ void main() {
       /// Returns the notifier of the game on screen.
       GameNotifier notifierOf(WidgetTester tester) {
         return tester.widget<GameScope>(find.byType(GameScope)).notifier!;
+      }
+
+      /// Plays the game of [notifier] out, placing each card that can be
+      /// placed, until a player has won.
+      void playOut(GameNotifier notifier) {
+        final game = notifier.game;
+
+        while (!game.isGameOver) {
+          if (game.canDrawFromDrawPile) {
+            notifier.drawFromDrawPile();
+          } else {
+            notifier.drawFromDiscardPile();
+          }
+
+          if (game.canPlaceDrawnCard) {
+            notifier.placeDrawnCard();
+          } else {
+            notifier.discardDrawnCard();
+          }
+        }
       }
 
       testWidgets(
@@ -121,7 +142,7 @@ void main() {
       );
 
       testWidgets(
-        'shows the win screen once a player has won, announcing the winning card',
+        'announces the winning card played, then who has won',
         (tester) async {
           await tester.pumpWidget(
             MaterialApp(
@@ -134,38 +155,45 @@ void main() {
           final notifier = notifierOf(tester);
           final game = notifier.game;
 
-          // Plays the game out, placing each card that can be placed.
-          while (!game.isGameOver) {
-            if (game.canDrawFromDrawPile) {
-              notifier.drawFromDrawPile();
-            } else {
-              notifier.drawFromDiscardPile();
-            }
-
-            if (game.canPlaceDrawnCard) {
-              notifier.placeDrawnCard();
-            } else {
-              notifier.discardDrawnCard();
-            }
-          }
+          playOut(notifier);
           await tester.pump();
-
-          final winner = game.winner!;
+          final winner = game.winner!.name;
 
           expect(
-            tester.widget<WinScreen>(find.byType(WinScreen)).winner,
-            same(winner),
-          );
-          expect(
-            tester.getSemantics(find.text('${winner.name} wins!')),
+            tester.getSemantics(find.text('$winner wins!')),
             matchesSemantics(
               label: '${notifier.playedCards.last.description}.\n'
-                  '${winner.name} wins!',
+                  '$winner wins!',
               isHeader: true,
               isLiveRegion: true,
             ),
           );
-          expect(find.byType(Plate), findsNothing);
+        },
+      );
+
+      testWidgets(
+        'calls onWin once, with the winner and the winning card',
+        (tester) async {
+          final wins = <(engine.Player, PlayedCard?)>[];
+          await tester.pumpWidget(
+            MaterialApp(
+              home: GameScreen(
+                playerNames: const ['Sam', 'Alex'],
+                random: Random(1),
+                onWin: (winner, winningCard) {
+                  wins.add((winner, winningCard));
+                },
+              ),
+            ),
+          );
+          final notifier = notifierOf(tester);
+
+          playOut(notifier);
+          await tester.pump();
+
+          expect(wins, hasLength(1));
+          expect(wins.single.$1, same(notifier.game.winner));
+          expect(wins.single.$2, same(notifier.playedCards.last));
         },
       );
 
