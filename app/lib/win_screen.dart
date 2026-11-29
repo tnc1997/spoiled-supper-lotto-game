@@ -2,6 +2,7 @@ import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
 
 import 'heading.dart';
+import 'played_card.dart';
 
 /// The screen shown once a player has won the game, announcing the winner.
 ///
@@ -11,8 +12,12 @@ class WinScreen extends StatelessWidget {
   /// The player who won the game.
   final engine.Player winner;
 
-  /// Shows that [winner] has won the game.
-  const WinScreen({super.key, required this.winner});
+  /// The card that won the game, announced before the winner, or `null` if
+  /// no card has been played.
+  final PlayedCard? winningCard;
+
+  /// Shows that [winner] has won the game, having played [winningCard].
+  const WinScreen({super.key, required this.winner, this.winningCard});
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +31,13 @@ class WinScreen extends StatelessWidget {
           child: Column(
             spacing: 24,
             children: [
-              // Announces the winner to a screen reader as the game screen
-              // is replaced by this one.
+              // Announces the winning card, then the winner, to a screen
+              // reader as the game screen is replaced by this one, as the
+              // game screen's turn heading announces each card played.
               Semantics(
                 liveRegion: true,
+                label:
+                    winningCard == null ? null : '${winningCard!.description}.',
                 child: Heading(
                   '${winner.name} wins!',
                   style: textTheme.displayMedium,

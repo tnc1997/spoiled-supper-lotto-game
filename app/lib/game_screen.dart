@@ -68,13 +68,13 @@ class _GameScreenState extends State<GameScreen> {
           final notifier = GameScope.of(context);
           final game = notifier.game;
           final winner = game.winner;
+          final lastPlayedCard = notifier.playedCards.lastOrNull;
 
           if (winner != null) {
-            return WinScreen(winner: winner);
+            return WinScreen(winner: winner, winningCard: lastPlayedCard);
           }
 
           final player = game.currentPlayer;
-          final lastPlayedCard = notifier.playedCards.lastOrNull;
 
           return Scaffold(
             appBar: AppBar(title: const Text('Pass & Play')),

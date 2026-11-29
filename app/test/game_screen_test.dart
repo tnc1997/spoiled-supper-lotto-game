@@ -121,7 +121,7 @@ void main() {
       );
 
       testWidgets(
-        'shows the win screen once a player has won',
+        'shows the win screen once a player has won, announcing the winning card',
         (tester) async {
           await tester.pumpWidget(
             MaterialApp(
@@ -150,9 +150,20 @@ void main() {
           }
           await tester.pump();
 
+          final winner = game.winner!;
+
           expect(
             tester.widget<WinScreen>(find.byType(WinScreen)).winner,
-            same(game.winner),
+            same(winner),
+          );
+          expect(
+            tester.getSemantics(find.text('${winner.name} wins!')),
+            matchesSemantics(
+              label: '${notifier.playedCards.last.description}.\n'
+                  '${winner.name} wins!',
+              isHeader: true,
+              isLiveRegion: true,
+            ),
           );
           expect(find.byType(Plate), findsNothing);
         },
