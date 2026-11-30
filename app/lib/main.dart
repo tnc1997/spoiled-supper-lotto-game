@@ -60,7 +60,15 @@ class MyApp extends StatelessWidget {
                                     Navigator.of(context).pushReplacement(
                                       MaterialPageRoute<void>(
                                         builder: (context) {
-                                          return WinScreen(winner: winner);
+                                          return WinScreen(
+                                            winner: winner,
+                                            // Returns to the setup screen,
+                                            // which keeps the players' names,
+                                            // to start a new game.
+                                            onPlayAgain: () {
+                                              Navigator.of(context).pop();
+                                            },
+                                          );
                                         },
                                       ),
                                     );

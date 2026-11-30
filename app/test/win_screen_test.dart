@@ -12,8 +12,12 @@ void main() {
 
       /// Shows a [WinScreen] for a winner named Sam, with a text theme
       /// whose `displayMedium` style is [displayMedium] and whose
-      /// `bodyLarge` style is [bodyLarge].
-      Future<void> pumpWinScreen(WidgetTester tester) {
+      /// `bodyLarge` style is [bodyLarge], calling [onPlayAgain] when the
+      /// play again button is pressed.
+      Future<void> pumpWinScreen(
+        WidgetTester tester, {
+        VoidCallback? onPlayAgain,
+      }) {
         return tester.pumpWidget(
           MaterialApp(
             theme: ThemeData(
@@ -22,7 +26,10 @@ void main() {
                 bodyLarge: bodyLarge,
               ),
             ),
-            home: WinScreen(winner: engine.Player(name: 'Sam')),
+            home: WinScreen(
+              winner: engine.Player(name: 'Sam'),
+              onPlayAgain: onPlayAgain,
+            ),
           ),
         );
       }
@@ -64,6 +71,33 @@ void main() {
           );
 
           expect(text.style?.fontFamily, bodyLarge.fontFamily);
+        },
+      );
+
+      testWidgets(
+        'calls onPlayAgain when the play again button is pressed',
+        (tester) async {
+          var calls = 0;
+          await pumpWinScreen(tester, onPlayAgain: () => calls++);
+          await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
+
+          expect(calls, 1);
+        },
+      );
+
+      testWidgets(
+        'disables the play again button without onPlayAgain',
+        (tester) async {
+          await pumpWinScreen(tester);
+
+          expect(
+            tester
+                .widget<FilledButton>(
+                  find.widgetWithText(FilledButton, 'Play again'),
+                )
+                .onPressed,
+            isNull,
+          );
         },
       );
     },
