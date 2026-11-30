@@ -11,8 +11,12 @@ class WinScreen extends StatelessWidget {
   /// The player who won the game.
   final engine.Player winner;
 
-  /// Shows that [winner] has won the game.
-  const WinScreen({super.key, required this.winner});
+  /// Called when the play again button is pressed, or `null` to disable it.
+  final VoidCallback? onPlayAgain;
+
+  /// Shows that [winner] has won the game, calling [onPlayAgain] when the
+  /// play again button is pressed.
+  const WinScreen({super.key, required this.winner, this.onPlayAgain});
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +43,10 @@ class WinScreen extends StatelessWidget {
                 '${winner.name} served up a complete meal.',
                 style: textTheme.bodyLarge,
                 textAlign: TextAlign.center,
+              ),
+              FilledButton(
+                onPressed: onPlayAgain,
+                child: const Text('Play again'),
               ),
             ],
           ),

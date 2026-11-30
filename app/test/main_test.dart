@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
 import 'package:spoiled_supper_lotto_game/card_images.dart';
 import 'package:spoiled_supper_lotto_game/card_images_data.dart';
@@ -16,6 +17,31 @@ void main() {
       /// Returns the text theme of the app on screen.
       TextTheme textThemeOf(WidgetTester tester) {
         return Theme.of(tester.element(find.byType(HomeScreen))).textTheme;
+      }
+
+      /// Plays out the game on screen until a player has won, placing each
+      /// card that can be placed, and returns the finished game.
+      Future<engine.Game> playOut(WidgetTester tester) async {
+        final notifier =
+            tester.widget<GameScope>(find.byType(GameScope)).notifier!;
+        final game = notifier.game;
+
+        while (!game.isGameOver) {
+          if (game.canDrawFromDrawPile) {
+            notifier.drawFromDrawPile();
+          } else {
+            notifier.drawFromDiscardPile();
+          }
+
+          if (game.canPlaceDrawnCard) {
+            notifier.placeDrawnCard();
+          } else {
+            notifier.discardDrawnCard();
+          }
+        }
+        await tester.pumpAndSettle();
+
+        return game;
       }
 
       testWidgets(
@@ -69,25 +95,7 @@ void main() {
           await tester.pumpAndSettle();
           await tester.tap(find.widgetWithText(FilledButton, 'Start'));
           await tester.pumpAndSettle();
-          final notifier =
-              tester.widget<GameScope>(find.byType(GameScope)).notifier!;
-          final game = notifier.game;
-
-          // Plays the game out, placing each card that can be placed.
-          while (!game.isGameOver) {
-            if (game.canDrawFromDrawPile) {
-              notifier.drawFromDrawPile();
-            } else {
-              notifier.drawFromDiscardPile();
-            }
-
-            if (game.canPlaceDrawnCard) {
-              notifier.placeDrawnCard();
-            } else {
-              notifier.discardDrawnCard();
-            }
-          }
-          await tester.pumpAndSettle();
+          final game = await playOut(tester);
 
           expect(
             tester.widget<WinScreen>(find.byType(WinScreen)).winner,
@@ -99,6 +107,46 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(find.byType(SetupScreen), findsOneWidget);
+        },
+      );
+
+      testWidgets(
+        'returns to the setup screen to start a new game when the play again '
+        'button is pressed',
+        (tester) async {
+          await tester.pumpWidget(const MyApp());
+          await tester.tap(find.widgetWithText(FilledButton, 'Play'));
+          await tester.pumpAndSettle();
+          await tester.enterText(find.byType(TextField).first, 'Sam');
+          await tester
+              .ensureVisible(find.widgetWithText(FilledButton, 'Start'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+          await tester.pumpAndSettle();
+          final finishedGame = await playOut(tester);
+          await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
+          await tester.pumpAndSettle();
+
+          expect(find.byType(SetupScreen), findsOneWidget);
+          expect(find.byType(WinScreen), findsNothing);
+
+          // Starts a new game with the same players.
+          await tester
+              .ensureVisible(find.widgetWithText(FilledButton, 'Start'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+          await tester.pumpAndSettle();
+
+          expect(
+            tester.widget<GameScreen>(find.byType(GameScreen)).playerNames,
+            ['Sam', 'Player 2'],
+          );
+
+          final game =
+              tester.widget<GameScope>(find.byType(GameScope)).notifier!.game;
+
+          expect(game, isNot(same(finishedGame)));
+          expect(game.isGameOver, isFalse);
         },
       );
 
