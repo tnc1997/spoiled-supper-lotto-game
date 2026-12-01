@@ -49,8 +49,7 @@ void main() {
       setUp(() => sam = engine.Player(name: 'Sam'));
 
       /// Shows a [WinScreen] for Sam, with [meal] on their plate, with a text
-      /// theme
-      /// whose `displayMedium` style is [displayMedium] and whose
+      /// theme whose `displayMedium` style is [displayMedium] and whose
       /// `bodyLarge` style is [bodyLarge], calling [onPlayAgain] when the
       /// play again button is pressed.
       Future<void> pumpWinScreen(
