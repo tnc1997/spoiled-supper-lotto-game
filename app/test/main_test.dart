@@ -97,10 +97,9 @@ void main() {
           await tester.pumpAndSettle();
           final game = await playOut(tester);
 
-          expect(
-            tester.widget<WinScreen>(find.byType(WinScreen)).winner,
-            same(game.winner),
-          );
+          final winScreen = tester.widget<WinScreen>(find.byType(WinScreen));
+          expect(winScreen.winner, same(game.winner));
+          expect(winScreen.plate, game.plateOf(game.winner!));
           expect(find.byType(GameScreen), findsNothing);
 
           await tester.pageBack();
@@ -124,6 +123,9 @@ void main() {
           await tester.tap(find.widgetWithText(FilledButton, 'Start'));
           await tester.pumpAndSettle();
           final finishedGame = await playOut(tester);
+          await tester
+              .ensureVisible(find.widgetWithText(FilledButton, 'Play again'));
+          await tester.pumpAndSettle();
           await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
           await tester.pumpAndSettle();
 

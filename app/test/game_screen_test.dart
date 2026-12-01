@@ -171,15 +171,15 @@ void main() {
       );
 
       testWidgets(
-        'calls onWin once, with the winner',
+        "calls onWin once, with the winner and the winner's plate",
         (tester) async {
-          final winners = <engine.Player>[];
+          final wins = <(engine.Player, engine.Plate)>[];
           await tester.pumpWidget(
             MaterialApp(
               home: GameScreen(
                 playerNames: const ['Sam', 'Alex'],
                 random: Random(1),
-                onWin: winners.add,
+                onWin: (winner, plate) => wins.add((winner, plate)),
               ),
             ),
           );
@@ -188,8 +188,10 @@ void main() {
           playOut(notifier);
           await tester.pump();
 
-          expect(winners, hasLength(1));
-          expect(winners.single, same(notifier.game.winner));
+          final game = notifier.game;
+          expect(wins, hasLength(1));
+          expect(wins.single.$1, same(game.winner));
+          expect(wins.single.$2, game.plateOf(game.winner!));
         },
       );
 

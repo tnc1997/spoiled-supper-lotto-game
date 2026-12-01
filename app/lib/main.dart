@@ -54,7 +54,7 @@ class MyApp extends StatelessWidget {
                               builder: (context) {
                                 return GameScreen(
                                   playerNames: playerNames,
-                                  onWin: (winner) {
+                                  onWin: (winner, plate) {
                                     // Replaces the finished game, so that
                                     // going back returns to the setup screen.
                                     Navigator.of(context).pushReplacement(
@@ -62,6 +62,7 @@ class MyApp extends StatelessWidget {
                                         builder: (context) {
                                           return WinScreen(
                                             winner: winner,
+                                            plate: plate,
                                             // Returns to the setup screen,
                                             // which keeps the players' names,
                                             // to start a new game.

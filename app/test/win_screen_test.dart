@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Card;
+import 'package:spoiled_supper_lotto_game/card.dart';
+import 'package:spoiled_supper_lotto_game/plate.dart';
 import 'package:spoiled_supper_lotto_game/win_screen.dart';
 
 void main() {
@@ -9,8 +11,45 @@ void main() {
     () {
       const displayMedium = TextStyle(fontFamily: 'Caprasimo');
       const bodyLarge = TextStyle(fontFamily: 'Fredoka');
+      const meal = [
+        engine.Card(
+          id: '1',
+          type: engine.CardType.standard,
+          category: engine.Category.main,
+          name: 'Sausages',
+        ),
+        engine.Card(
+          id: '2',
+          type: engine.CardType.standard,
+          category: engine.Category.vegetable,
+          name: 'Peas',
+        ),
+        engine.Card(
+          id: '3',
+          type: engine.CardType.standard,
+          category: engine.Category.carbohydrate,
+          name: 'Chips',
+        ),
+        engine.Card(
+          id: '4',
+          type: engine.CardType.standard,
+          category: engine.Category.drink,
+          name: 'Milk',
+        ),
+        engine.Card(
+          id: '5',
+          type: engine.CardType.standard,
+          category: engine.Category.dessert,
+          name: 'Jelly',
+        ),
+      ];
 
-      /// Shows a [WinScreen] for a winner named Sam, with a text theme
+      late engine.Player sam;
+
+      setUp(() => sam = engine.Player(name: 'Sam'));
+
+      /// Shows a [WinScreen] for Sam, with [meal] on their plate, with a text
+      /// theme
       /// whose `displayMedium` style is [displayMedium] and whose
       /// `bodyLarge` style is [bodyLarge], calling [onPlayAgain] when the
       /// play again button is pressed.
@@ -27,7 +66,8 @@ void main() {
               ),
             ),
             home: WinScreen(
-              winner: engine.Player(name: 'Sam'),
+              winner: sam,
+              plate: engine.Plate(meal),
               onPlayAgain: onPlayAgain,
             ),
           ),
@@ -75,10 +115,58 @@ void main() {
       );
 
       testWidgets(
+        "shows the winner's completed plate below the supporting text",
+        (tester) async {
+          await pumpWinScreen(tester);
+
+          final plate = tester.widget<Plate>(find.byType(Plate));
+
+          expect(plate.player, same(sam));
+          expect(
+            [
+              for (final card in tester.widgetList<Card>(find.byType(Card)))
+                card.card,
+            ],
+            unorderedEquals(meal),
+          );
+          expect(
+            tester.getRect(find.byType(Plate)).top,
+            greaterThan(
+              tester
+                  .getRect(find.text('Sam served up a complete meal.'))
+                  .bottom,
+            ),
+          );
+        },
+      );
+
+      testWidgets(
+        'fits the plate on a narrow screen',
+        (tester) async {
+          tester.view
+            ..physicalSize = const Size(360, 740)
+            ..devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+
+          await pumpWinScreen(tester);
+
+          expect(tester.takeException(), isNull);
+          expect(
+            tester.getRect(find.byType(Plate)).width,
+            lessThanOrEqualTo(360 - 2 * 24),
+          );
+        },
+      );
+
+      testWidgets(
         'calls onPlayAgain when the play again button is pressed',
         (tester) async {
           var calls = 0;
           await pumpWinScreen(tester, onPlayAgain: () => calls++);
+          await tester.ensureVisible(
+            find.widgetWithText(FilledButton, 'Play again'),
+          );
+          await tester.pumpAndSettle();
           await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
 
           expect(calls, 1);

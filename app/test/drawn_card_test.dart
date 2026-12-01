@@ -88,7 +88,12 @@ void main() {
                     children: [
                       // Fits both on the test's screen.
                       if (plateKey != null)
-                        Plate(key: plateKey, player: alice, cardWidth: 60),
+                        Plate(
+                          key: plateKey,
+                          player: alice,
+                          plate: notifier.game.plateOf(alice),
+                          cardWidth: 60,
+                        ),
                       DrawnCard(
                         cardWidth: 60,
                         plateKey: plateKey,

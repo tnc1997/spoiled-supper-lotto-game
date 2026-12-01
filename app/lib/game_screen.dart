@@ -23,9 +23,10 @@ class GameScreen extends StatefulWidget {
   /// different game each time.
   final Random? random;
 
-  /// Called once, when a player wins, with the [engine.Player] who won, or
-  /// `null` to stay on this screen, which then shows who has won.
-  final void Function(engine.Player winner)? onWin;
+  /// Called once, when a player wins, with the [engine.Player] who won and
+  /// their completed [engine.Plate], or `null` to stay on this screen,
+  /// which then shows who has won.
+  final void Function(engine.Player winner, engine.Plate plate)? onWin;
 
   /// Shows a new game between players named [playerNames], in turn order,
   /// with the deck shuffled by [random], calling [onWin] once a player has
@@ -73,10 +74,11 @@ class _GameScreenState extends State<GameScreen> {
   /// Calls [GameScreen.onWin] after the move that wins the game, which is
   /// the last move, since no move can be made once the game is over.
   void _handleMove() {
-    final winner = _notifier.game.winner;
+    final game = _notifier.game;
+    final winner = game.winner;
 
     if (winner != null) {
-      widget.onWin?.call(winner);
+      widget.onWin?.call(winner, game.plateOf(winner));
     }
   }
 
