@@ -111,25 +111,6 @@ void main() {
           expect(discardPile.width, moreOrLessEquals(slot.width));
         },
       );
-
-      testWidgets(
-        "shows the player's plate from the game, once a card is placed",
-        (tester) async {
-          final sam = notifier.game.currentPlayer;
-          await pumpTable(tester);
-
-          notifier.drawFromDrawPile();
-          final card = notifier.game.drawnCard!;
-          notifier.placeDrawnCard();
-          await tester.pump();
-
-          final plate = tester.widget<Plate>(find.byType(Plate));
-
-          expect(plate.player, sam);
-          expect(plate.plate, notifier.game.plateOf(sam));
-          expect(plate.plate[card.category], card);
-        },
-      );
     },
   );
 }

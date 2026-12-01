@@ -5,10 +5,12 @@ import 'card.dart';
 import 'card_aspect_ratio.dart';
 import 'category_label.dart';
 import 'empty_slot.dart';
+import 'game_scope.dart';
 import 'plate_aspect_ratio.dart';
 
-/// Shows a [player]'s place-setting board, [plate], with a slot for each
-/// category that shows the card in it, or that the slot is empty.
+/// Shows a [player]'s place-setting board, from the closest [GameScope],
+/// with a slot for each category that shows the card in it, or that the
+/// slot is empty.
 ///
 /// Like the physical board, the slots sit edge to edge in one row, split by
 /// thin dividers: the dessert, the vegetable, the main, the carbohydrate and
@@ -32,20 +34,11 @@ class Plate extends StatelessWidget {
   /// The player whose plate to show.
   final engine.Player player;
 
-  /// The cards on [player]'s plate.
-  final engine.Plate plate;
-
   /// The width of each slot, in logical pixels.
   final double cardWidth;
 
-  /// Shows [player]'s [plate], with each slot [cardWidth] logical pixels
-  /// wide.
-  const Plate({
-    super.key,
-    required this.player,
-    required this.plate,
-    this.cardWidth = 120,
-  });
+  /// Shows [player]'s plate, with each slot [cardWidth] logical pixels wide.
+  const Plate({super.key, required this.player, this.cardWidth = 120});
 
   /// The width of the plate, which the row of slots runs the full width
   /// of, in logical pixels.
@@ -64,6 +57,7 @@ class Plate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final plate = GameScope.of(context).game.plateOf(player);
 
     Widget slot(engine.Category category) {
       final card = plate[category];

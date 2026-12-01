@@ -53,19 +53,11 @@ void main() {
                   children: [
                     // Fits both on the test's screen.
                     if (showsPlate)
-                      Plate(
-                        key: plateKey,
-                        player: alice,
-                        plate: notifier.game.plateOf(alice),
-                        cardWidth: 60,
-                      ),
+                      Plate(key: plateKey, player: alice, cardWidth: 60),
                     MovingCard(
                       targetKey: plateKey,
-                      targetOffset: Plate(
-                        player: alice,
-                        plate: engine.Plate(),
-                        cardWidth: 60,
-                      ).slotOffsetOf(engine.Category.main),
+                      targetOffset: Plate(player: alice, cardWidth: 60)
+                          .slotOffsetOf(engine.Category.main),
                       duration: duration,
                       onEnd: () => ends++,
                       child: const SizedBox(

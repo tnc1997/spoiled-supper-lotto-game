@@ -32,12 +32,10 @@ class Table extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final game = GameScope.of(context).game;
-
     return Column(
       spacing: 24,
       children: [
-        Plate(key: plateKey, player: player, plate: game.plateOf(player)),
+        Plate(key: plateKey, player: player),
         // Lines up the cards' tops, rather than centring them, so that the
         // piles' count labels hang below and don't push the drawn card down.
         Row(

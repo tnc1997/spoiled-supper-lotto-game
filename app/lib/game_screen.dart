@@ -14,7 +14,8 @@ import 'table.dart';
 /// names given, which sets up the game and exposes it through a [GameScope]
 /// to the widgets below it.
 ///
-/// Once a player has won, it calls [onWin], e.g. to show a `WinScreen`.
+/// Once a player has won, it shows who has won with their completed plate,
+/// as the table was left, and offers to play again.
 class GameScreen extends StatefulWidget {
   /// The names of the players, in turn order.
   final List<String> playerNames;
@@ -23,19 +24,18 @@ class GameScreen extends StatefulWidget {
   /// different game each time.
   final Random? random;
 
-  /// Called once, when a player wins, with the [engine.Player] who won and
-  /// their completed [engine.Plate], or `null` to stay on this screen,
-  /// which then shows who has won.
-  final void Function(engine.Player winner, engine.Plate plate)? onWin;
+  /// Called when the play again button, shown once a player has won, is
+  /// pressed, or `null` to disable it.
+  final VoidCallback? onPlayAgain;
 
   /// Shows a new game between players named [playerNames], in turn order,
-  /// with the deck shuffled by [random], calling [onWin] once a player has
-  /// won.
+  /// with the deck shuffled by [random], calling [onPlayAgain] when the
+  /// play again button is pressed once a player has won.
   const GameScreen({
     super.key,
     required this.playerNames,
     this.random,
-    this.onWin,
+    this.onPlayAgain,
   });
 
   @override
@@ -62,24 +62,13 @@ class _GameScreenState extends State<GameScreen> {
         [for (final name in widget.playerNames) engine.Player(name: name)],
         random: widget.random,
       ),
-    )..addListener(_handleMove);
+    );
   }
 
   @override
   void dispose() {
     _notifier.dispose();
     super.dispose();
-  }
-
-  /// Calls [GameScreen.onWin] after the move that wins the game, which is
-  /// the last move, since no move can be made once the game is over.
-  void _handleMove() {
-    final game = _notifier.game;
-    final winner = game.winner;
-
-    if (winner != null) {
-      widget.onWin?.call(winner, game.plateOf(winner));
-    }
   }
 
   @override
@@ -131,9 +120,16 @@ class _GameScreenState extends State<GameScreen> {
                       ),
                     ),
                   ),
-                  // Keeps the drawn card's actions full size, below the
-                  // table, so that they're easy to tap.
-                  const DrawnCardActions(),
+                  // Keeps the drawn card's actions, or once a player has
+                  // won the play again button, full size, below the table,
+                  // so that they're easy to tap.
+                  if (game.isGameOver)
+                    FilledButton(
+                      onPressed: widget.onPlayAgain,
+                      child: const Text('Play again'),
+                    )
+                  else
+                    const DrawnCardActions(),
                 ],
               );
             },

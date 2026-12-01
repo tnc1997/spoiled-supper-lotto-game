@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart' hide Card;
 import 'package:spoiled_supper_lotto_game/card.dart';
 import 'package:spoiled_supper_lotto_game/card_aspect_ratio.dart';
 import 'package:spoiled_supper_lotto_game/category_label.dart';
+import 'package:spoiled_supper_lotto_game/game_notifier.dart';
+import 'package:spoiled_supper_lotto_game/game_scope.dart';
 import 'package:spoiled_supper_lotto_game/plate.dart';
 import 'package:spoiled_supper_lotto_game/plate_aspect_ratio.dart';
 
@@ -23,26 +25,41 @@ void main() {
         category: engine.Category.drink,
         name: 'Pond Water',
       );
+      const peas = engine.Card(
+        id: '3',
+        type: engine.CardType.standard,
+        category: engine.Category.vegetable,
+        name: 'Peas',
+      );
+
       late engine.Player alice;
       late engine.Player bob;
+      late GameNotifier notifier;
 
       setUp(
         () {
           alice = engine.Player(name: 'Alice');
           bob = engine.Player(name: 'Bob');
+          notifier = GameNotifier(
+            engine.GameController(
+              players: [alice, bob],
+              plates: {
+                alice: [sausages, pondWater],
+              },
+              drawPile: [peas],
+            ),
+          );
+          addTearDown(notifier.dispose);
         },
       );
 
-      /// Shows [player]'s plate, with [cards] on it.
-      Future<void> pumpPlate(
-        WidgetTester tester,
-        engine.Player player, [
-        List<engine.Card> cards = const [],
-      ]) {
+      /// Shows [player]'s plate in the game of [notifier].
+      Future<void> pumpPlate(WidgetTester tester, engine.Player player) {
         return tester.pumpWidget(
           MaterialApp(
-            home: Center(
-              child: Plate(player: player, plate: engine.Plate(cards)),
+            home: GameScope(
+              notifier: notifier,
+              child: Center(child: Plate(player: player)),
             ),
           ),
         );
@@ -51,7 +68,7 @@ void main() {
       testWidgets(
         'shows each card on the plate',
         (tester) async {
-          await pumpPlate(tester, alice, [sausages, pondWater]);
+          await pumpPlate(tester, alice);
 
           expect(
             [
@@ -66,7 +83,7 @@ void main() {
       testWidgets(
         'casts no shadow between neighbouring cards',
         (tester) async {
-          await pumpPlate(tester, alice, [sausages, pondWater]);
+          await pumpPlate(tester, alice);
 
           expect(
             [
@@ -86,7 +103,7 @@ void main() {
       testWidgets(
         'shows each empty slot with its category',
         (tester) async {
-          await pumpPlate(tester, alice, [sausages, pondWater]);
+          await pumpPlate(tester, alice);
 
           expect(find.bySemanticsLabel('Vegetable, empty'), findsOneWidget);
           expect(find.bySemanticsLabel('Carbohydrate, empty'), findsOneWidget);
@@ -187,7 +204,7 @@ void main() {
       testWidgets(
         'sizes every slot to a card of the width given',
         (tester) async {
-          await pumpPlate(tester, alice, [sausages, pondWater]);
+          await pumpPlate(tester, alice);
 
           const size = Size(120, 120 / cardAspectRatio);
           expect(tester.getSize(find.bySemanticsLabel('Dessert, empty')), size);
@@ -228,9 +245,23 @@ void main() {
       testWidgets(
         "is announced as the player's plate",
         (tester) async {
-          await pumpPlate(tester, alice, [sausages, pondWater]);
+          await pumpPlate(tester, alice);
 
           expect(find.bySemanticsLabel("Alice's plate"), findsOneWidget);
+        },
+      );
+
+      testWidgets(
+        'shows a card once it is placed',
+        (tester) async {
+          await pumpPlate(tester, alice);
+
+          notifier.drawFromDrawPile();
+          notifier.placeDrawnCard();
+          await tester.pump();
+
+          expect(find.bySemanticsLabel('Vegetable, empty'), findsNothing);
+          expect(find.bySemanticsLabel('Peas, Vegetable'), findsOneWidget);
         },
       );
     },

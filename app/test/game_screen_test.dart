@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
 import 'package:spoiled_supper_lotto_game/action_log.dart';
 import 'package:spoiled_supper_lotto_game/card_frame.dart';
@@ -170,28 +169,88 @@ void main() {
         },
       );
 
-      testWidgets(
-        "calls onWin once, with the winner and the winner's plate",
-        (tester) async {
-          final wins = <(engine.Player, engine.Plate)>[];
-          await tester.pumpWidget(
-            MaterialApp(
-              home: GameScreen(
-                playerNames: const ['Sam', 'Alex'],
-                random: Random(1),
-                onWin: (winner, plate) => wins.add((winner, plate)),
-              ),
+      /// Shows a game between Sam and Alex, calling [onPlayAgain] when the
+      /// play again button is pressed, and plays it out until a player has
+      /// won.
+      Future<GameNotifier> pumpFinishedGame(
+        WidgetTester tester, {
+        VoidCallback? onPlayAgain,
+      }) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: GameScreen(
+              playerNames: const ['Sam', 'Alex'],
+              random: Random(1),
+              onPlayAgain: onPlayAgain,
             ),
-          );
-          final notifier = notifierOf(tester);
+          ),
+        );
+        final notifier = notifierOf(tester);
 
-          playOut(notifier);
-          await tester.pump();
+        playOut(notifier);
+        await tester.pump();
 
+        return notifier;
+      }
+
+      testWidgets(
+        "shows the winner's completed plate once a player has won",
+        (tester) async {
+          final notifier = await pumpFinishedGame(tester);
           final game = notifier.game;
-          expect(wins, hasLength(1));
-          expect(wins.single.$1, same(game.winner));
-          expect(wins.single.$2, game.plateOf(game.winner!));
+
+          final plate = tester.widget<Plate>(find.byType(Plate));
+
+          expect(plate.player, same(game.winner));
+          expect(game.plateOf(game.winner!).isFull, isTrue);
+          expect(find.bySemanticsLabel(RegExp(r', empty$')), findsNothing);
+        },
+      );
+
+      testWidgets(
+        'shows the play again button in place of the drawn card actions once '
+        'a player has won',
+        (tester) async {
+          await tester.pumpWidget(
+            const MaterialApp(home: GameScreen(playerNames: ['Sam', 'Alex'])),
+          );
+
+          expect(find.widgetWithText(FilledButton, 'Play again'), findsNothing);
+
+          await pumpFinishedGame(tester);
+
+          expect(
+            find.widgetWithText(FilledButton, 'Play again'),
+            findsOneWidget,
+          );
+          expect(find.byType(DrawnCardActions), findsNothing);
+        },
+      );
+
+      testWidgets(
+        'calls onPlayAgain when the play again button is pressed',
+        (tester) async {
+          var calls = 0;
+          await pumpFinishedGame(tester, onPlayAgain: () => calls++);
+          await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
+
+          expect(calls, 1);
+        },
+      );
+
+      testWidgets(
+        'disables the play again button without onPlayAgain',
+        (tester) async {
+          await pumpFinishedGame(tester);
+
+          expect(
+            tester
+                .widget<FilledButton>(
+                  find.widgetWithText(FilledButton, 'Play again'),
+                )
+                .onPressed,
+            isNull,
+          );
         },
       );
 
