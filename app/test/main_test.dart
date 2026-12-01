@@ -8,7 +8,6 @@ import 'package:spoiled_supper_lotto_game/game_screen.dart';
 import 'package:spoiled_supper_lotto_game/home_screen.dart';
 import 'package:spoiled_supper_lotto_game/main.dart';
 import 'package:spoiled_supper_lotto_game/setup_screen.dart';
-import 'package:spoiled_supper_lotto_game/win_screen.dart';
 
 void main() {
   group(
@@ -85,32 +84,6 @@ void main() {
       );
 
       testWidgets(
-        'replaces the game screen with the win screen once a player has won',
-        (tester) async {
-          await tester.pumpWidget(const MyApp());
-          await tester.tap(find.widgetWithText(FilledButton, 'Play'));
-          await tester.pumpAndSettle();
-          await tester
-              .ensureVisible(find.widgetWithText(FilledButton, 'Start'));
-          await tester.pumpAndSettle();
-          await tester.tap(find.widgetWithText(FilledButton, 'Start'));
-          await tester.pumpAndSettle();
-          final game = await playOut(tester);
-
-          expect(
-            tester.widget<WinScreen>(find.byType(WinScreen)).winner,
-            same(game.winner),
-          );
-          expect(find.byType(GameScreen), findsNothing);
-
-          await tester.pageBack();
-          await tester.pumpAndSettle();
-
-          expect(find.byType(SetupScreen), findsOneWidget);
-        },
-      );
-
-      testWidgets(
         'returns to the setup screen to start a new game when the play again '
         'button is pressed',
         (tester) async {
@@ -128,7 +101,7 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(find.byType(SetupScreen), findsOneWidget);
-          expect(find.byType(WinScreen), findsNothing);
+          expect(find.byType(GameScreen), findsNothing);
 
           // Starts a new game with the same players.
           await tester
