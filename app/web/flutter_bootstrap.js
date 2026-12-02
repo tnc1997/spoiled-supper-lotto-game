@@ -7,7 +7,8 @@
 //
 // The background is the theme's primary container colour, from
 // `ColorScheme.fromSeed` in app/lib/main.dart, as are the background in
-// tools/icon.svg and the colours in manifest.json. Keep them in step.
+// app/assets/icon/icon.svg and the colours in manifest.json. Keep them in
+// step.
 const background = '#EBDDFF';
 
 // The page shares the splash's background, so that nothing flashes if the

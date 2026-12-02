@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Renders the app icon (tools/icon.svg) to the web app's favicon and PWA
-# icons in app/web.
+# Renders the app icon (app/assets/icon/icon.svg) to the web app's favicon
+# and PWA icons in app/web.
 #
 # The icon's background is full bleed and its content sits within the
 # maskable safe zone, so the regular and maskable icons are the same image.
@@ -17,14 +17,14 @@ if ! command -v magick >/dev/null 2>&1; then
 fi
 
 tools_dir=$(dirname "$0")
-source_path="$tools_dir/icon.svg"
+source_path="$tools_dir/../app/assets/icon/icon.svg"
 web_dir="$tools_dir/../app/web"
 
 render() {
     local size=$1
     local output_path=$2
 
-    magick -background none -density 384 "MSVG:$source_path" -resize "${size}x${size}" -depth 8 "$output_path"
+    magick -background none -density 384 "MSVG:$source_path" -resize "${size}x${size}" -depth 8 -define png:exclude-chunks=date,time "$output_path"
     echo "$source_path -> $output_path"
 }
 
