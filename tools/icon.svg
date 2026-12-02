@@ -6,6 +6,10 @@
   12 and centred, written out in full rather than with a transform so that
   renderers smooth its curves at full size.
 
+  The colours come from `ColorScheme.fromSeed` in app/lib/main.dart, and the
+  background is also the splash screen's, in app/web/flutter_bootstrap.js,
+  and the manifest's, in app/web/manifest.json. Keep them in step.
+
   The background is full bleed and the icon sits within the central 80%
   circle, so the same image works as both a regular and a maskable icon.
 
