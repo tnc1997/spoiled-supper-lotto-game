@@ -24,7 +24,11 @@ render() {
     local size=$1
     local output_path=$2
 
-    magick -background none -density 384 "MSVG:$source_path" -resize "${size}x${size}" -depth 8 -define png:exclude-chunks=date,time "$output_path"
+    # MSVG: uses ImageMagick's built-in SVG renderer, so the output doesn't
+    # depend on which SVG renderers are installed. -depth 8 keeps the PNGs
+    # 8-bit, and -strip leaves out metadata such as timestamps, so that
+    # regenerating the icons only changes them if the design has.
+    magick "MSVG:$source_path" -resize "${size}x${size}" -depth 8 -strip "$output_path"
     echo "$source_path -> $output_path"
 }
 
