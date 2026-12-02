@@ -15,9 +15,14 @@ const background = '#EBDDFF';
 document.body.style.backgroundColor = background;
 
 const splash = document.createElement('div');
-splash.style.cssText =
-  'position: fixed; inset: 0; display: flex; align-items: center; ' +
-  `justify-content: center; background-color: ${background};`;
+Object.assign(splash.style, {
+  position: 'fixed',
+  inset: '0',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: background,
+});
 
 // The 512px icon, shown at 192px, so that it stays sharp on high-density
 // screens.
