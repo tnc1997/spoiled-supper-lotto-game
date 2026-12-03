@@ -172,7 +172,7 @@ browser's developer console.
 These names are fixed and won't change in future versions, so a folder you
 prepare now keeps working. Add any of the supported extensions.
 
-| Category     | Card            | File name         | Spoilt? |
+| Category     | Card            | File name         | Spoilt?  |
 |--------------|-----------------|-------------------|----------|
 | Carbohydrate | Baked Potato    | `baked-potato`    |          |
 | Carbohydrate | Boiled Potatoes | `boiled-potatoes` |          |
