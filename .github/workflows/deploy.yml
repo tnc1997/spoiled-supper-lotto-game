@@ -31,7 +31,6 @@ jobs:
       - name: Set up Pages
         id: pages
         uses: actions/configure-pages@v5
-      # The base path is empty on a custom domain, or /<repository> without one.
       - name: Build
         run: flutter build web --base-href "${{ steps.pages.outputs.base_path }}/"
         working-directory: app
