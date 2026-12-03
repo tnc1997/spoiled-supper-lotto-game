@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart' hide Table;
-import 'package:spoiled_supper_lotto_game/card_frame.dart';
-import 'package:spoiled_supper_lotto_game/discard_pile.dart';
-import 'package:spoiled_supper_lotto_game/draw_pile.dart';
-import 'package:spoiled_supper_lotto_game/drawn_card.dart';
-import 'package:spoiled_supper_lotto_game/empty_slot.dart';
-import 'package:spoiled_supper_lotto_game/game_notifier.dart';
-import 'package:spoiled_supper_lotto_game/game_scope.dart';
-import 'package:spoiled_supper_lotto_game/plate.dart';
-import 'package:spoiled_supper_lotto_game/table.dart';
+import 'package:spoilt_supper_lotto_game/card_frame.dart';
+import 'package:spoilt_supper_lotto_game/discard_pile.dart';
+import 'package:spoilt_supper_lotto_game/draw_pile.dart';
+import 'package:spoilt_supper_lotto_game/drawn_card.dart';
+import 'package:spoilt_supper_lotto_game/empty_slot.dart';
+import 'package:spoilt_supper_lotto_game/game_notifier.dart';
+import 'package:spoilt_supper_lotto_game/game_scope.dart';
+import 'package:spoilt_supper_lotto_game/plate.dart';
+import 'package:spoilt_supper_lotto_game/table.dart';
 
 void main() {
   group(

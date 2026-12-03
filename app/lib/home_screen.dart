@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              Heading('Spoiled Supper', style: textTheme.displayLarge),
+              Heading('Spoilt Supper', style: textTheme.displayLarge),
               const SizedBox(height: 48),
               FilledButton(
                 onPressed: onPlay,

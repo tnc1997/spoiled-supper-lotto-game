@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/player_name_field.dart';
+import 'package:spoilt_supper_lotto_game/player_name_field.dart';
 
 void main() {
   group(

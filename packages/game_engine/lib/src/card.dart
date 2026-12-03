@@ -6,12 +6,12 @@ class Card {
   /// Uniquely identifies this card among all cards in play.
   final String id;
 
-  /// Whether this is a food card or a Spoiled card.
+  /// Whether this is a food card or a Spoilt card.
   final CardType type;
 
   /// The type of food (or drink) this card belongs to.
   ///
-  /// Applies to both [CardType.standard] and [CardType.spoiled] cards.
+  /// Applies to both [CardType.standard] and [CardType.spoilt] cards.
   final Category category;
 
   /// The maintainer's original description of the card's imagery, e.g.

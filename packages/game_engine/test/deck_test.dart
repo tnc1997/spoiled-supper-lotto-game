@@ -27,12 +27,12 @@ void main() {
       );
 
       test(
-        'builds 10 Spoiled cards',
+        'builds 10 Spoilt cards',
         () {
           final deck = buildDeck();
 
           expect(
-            deck.where((card) => card.type == CardType.spoiled),
+            deck.where((card) => card.type == CardType.spoilt),
             hasLength(10),
           );
         },
@@ -56,7 +56,7 @@ void main() {
       );
 
       test(
-        'builds 2 Spoiled cards per category',
+        'builds 2 Spoilt cards per category',
         () {
           final deck = buildDeck();
 
@@ -64,7 +64,7 @@ void main() {
             expect(
               deck.where(
                 (card) =>
-                    card.category == category && card.type == CardType.spoiled,
+                    card.category == category && card.type == CardType.spoilt,
               ),
               hasLength(2),
             );
@@ -150,11 +150,11 @@ void main() {
       );
 
       test(
-        'includes the confirmed Spoiled card names',
+        'includes the confirmed Spoilt card names',
         () {
           final deck = buildDeck();
           final names = deck
-              .where((card) => card.type == CardType.spoiled)
+              .where((card) => card.type == CardType.spoilt)
               .map((card) => card.name)
               .toSet();
 

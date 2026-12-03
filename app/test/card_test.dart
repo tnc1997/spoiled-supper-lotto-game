@@ -4,11 +4,11 @@ import 'package:cross_file/cross_file.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart' hide Card;
-import 'package:spoiled_supper_lotto_game/card.dart';
-import 'package:spoiled_supper_lotto_game/card_aspect_ratio.dart';
-import 'package:spoiled_supper_lotto_game/card_images.dart';
-import 'package:spoiled_supper_lotto_game/card_images_data.dart';
-import 'package:spoiled_supper_lotto_game/placeholder_card.dart';
+import 'package:spoilt_supper_lotto_game/card.dart';
+import 'package:spoilt_supper_lotto_game/card_aspect_ratio.dart';
+import 'package:spoilt_supper_lotto_game/card_images.dart';
+import 'package:spoilt_supper_lotto_game/card_images_data.dart';
+import 'package:spoilt_supper_lotto_game/placeholder_card.dart';
 
 void main() {
   final fishBone = engine.buildDeck().singleWhere(
@@ -128,7 +128,7 @@ void main() {
 
           expect(
             tester.getSemantics(find.byType(Card)),
-            matchesSemantics(label: 'Fish Bone, Main, Spoiled'),
+            matchesSemantics(label: 'Fish Bone, Main, Spoilt'),
           );
         },
       );

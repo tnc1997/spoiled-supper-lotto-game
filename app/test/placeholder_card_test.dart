@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart' hide Card;
-import 'package:spoiled_supper_lotto_game/card_size.dart';
-import 'package:spoiled_supper_lotto_game/category_color.dart';
-import 'package:spoiled_supper_lotto_game/placeholder_card.dart';
+import 'package:spoilt_supper_lotto_game/card_size.dart';
+import 'package:spoilt_supper_lotto_game/category_color.dart';
+import 'package:spoilt_supper_lotto_game/placeholder_card.dart';
 
 void main() {
   group(
@@ -17,7 +17,7 @@ void main() {
       );
       const fishBone = engine.Card(
         id: '2',
-        type: engine.CardType.spoiled,
+        type: engine.CardType.spoilt,
         category: engine.Category.main,
         name: 'Fish Bone',
       );
@@ -83,13 +83,13 @@ void main() {
       );
 
       testWidgets(
-        'does not tag a standard card as Spoiled',
+        'does not tag a standard card as Spoilt',
         (tester) async {
           await pumpCard(tester, sausages);
 
           final tag = tester.widget<Visibility>(
             find.ancestor(
-              of: find.text('SPOILED'),
+              of: find.text('SPOILT'),
               matching: find.byType(Visibility),
             ),
           );
@@ -99,11 +99,11 @@ void main() {
       );
 
       testWidgets(
-        'tags a Spoiled card as Spoiled',
+        'tags a Spoilt card as Spoilt',
         (tester) async {
           await pumpCard(tester, fishBone);
 
-          expect(find.text('SPOILED'), findsOneWidget);
+          expect(find.text('SPOILT'), findsOneWidget);
         },
       );
 
@@ -153,13 +153,13 @@ void main() {
       );
 
       testWidgets(
-        'announces the name and category of a Spoiled card together',
+        'announces the name and category of a Spoilt card together',
         (tester) async {
           await pumpCard(tester, fishBone);
 
           expect(
             tester.getSemantics(find.byType(PlaceholderCard)),
-            isSemantics(label: 'Fish Bone, Main, Spoiled'),
+            isSemantics(label: 'Fish Bone, Main, Spoilt'),
           );
         },
       );
@@ -180,19 +180,19 @@ void main() {
       );
 
       testWidgets(
-        'keeps the colour of a Spoiled card closest to its own category',
+        'keeps the colour of a Spoilt card closest to its own category',
         (tester) async {
           final standard = await backgroundsOf(
             tester,
             engine.CardType.standard,
           );
-          final spoiled = await backgroundsOf(
+          final spoilt = await backgroundsOf(
             tester,
-            engine.CardType.spoiled,
+            engine.CardType.spoilt,
           );
 
           final closest = {
-            for (final MapEntry(key: category, value: color) in spoiled.entries)
+            for (final MapEntry(key: category, value: color) in spoilt.entries)
               category: engine.Category.values.reduce(
                 (a, b) => distanceBetween(color, standard[a]!) <=
                         distanceBetween(color, standard[b]!)
@@ -228,13 +228,13 @@ void main() {
       );
 
       testWidgets(
-        'puts the Spoiled tag at the top of the card',
+        'puts the Spoilt tag at the top of the card',
         (tester) async {
           await pumpCard(tester, fishBone);
 
           // The card is laid out 100 wide with 8 padding, shown 200 wide.
           expect(
-            tester.getRect(find.text('SPOILED')).top,
+            tester.getRect(find.text('SPOILT')).top,
             closeTo(tester.getRect(find.byType(PlaceholderCard)).top + 16, 0.5),
           );
         },
@@ -310,16 +310,16 @@ void main() {
       );
 
       testWidgets(
-        'mutes the colour of a Spoiled card',
+        'mutes the colour of a Spoilt card',
         (tester) async {
           await pumpCard(tester, sausages);
           final standard = backgroundOf(tester)!;
 
           await pumpCard(tester, fishBone);
-          final spoiled = backgroundOf(tester)!;
+          final spoilt = backgroundOf(tester)!;
 
           expect(
-            HSLColor.fromColor(spoiled).saturation,
+            HSLColor.fromColor(spoilt).saturation,
             lessThan(HSLColor.fromColor(standard).saturation),
           );
         },

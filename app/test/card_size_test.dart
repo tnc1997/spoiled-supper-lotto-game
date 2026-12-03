@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spoiled_supper_lotto_game/card_aspect_ratio.dart';
-import 'package:spoiled_supper_lotto_game/card_size.dart';
+import 'package:spoilt_supper_lotto_game/card_aspect_ratio.dart';
+import 'package:spoilt_supper_lotto_game/card_size.dart';
 
 void main() {
   group(

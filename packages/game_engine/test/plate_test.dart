@@ -129,14 +129,14 @@ void main() {
           );
 
           test(
-            'is false while a slot has a spoiled card',
+            'is false while a slot has a spoilt card',
             () {
               final plate = Plate([
                 for (final category in Category.values)
                   Card(
                     id: category.name,
                     type: category == Category.main
-                        ? CardType.spoiled
+                        ? CardType.spoilt
                         : CardType.standard,
                     category: category,
                     name: category.name,

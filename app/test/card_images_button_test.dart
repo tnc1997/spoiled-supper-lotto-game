@@ -5,9 +5,9 @@ import 'package:file_picker_platform_interface/file_picker_platform_interface.da
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/card_images.dart';
-import 'package:spoiled_supper_lotto_game/card_images_button.dart';
-import 'package:spoiled_supper_lotto_game/card_images_data.dart';
+import 'package:spoilt_supper_lotto_game/card_images.dart';
+import 'package:spoilt_supper_lotto_game/card_images_button.dart';
+import 'package:spoilt_supper_lotto_game/card_images_data.dart';
 
 import 'fake_file_picker.dart';
 

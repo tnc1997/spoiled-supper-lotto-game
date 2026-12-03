@@ -15,7 +15,7 @@ void main() {
                 CardType.values,
                 [
                   CardType.standard,
-                  CardType.spoiled,
+                  CardType.spoilt,
                 ],
               );
             },

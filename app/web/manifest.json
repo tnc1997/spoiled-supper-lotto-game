@@ -1,11 +1,11 @@
 {
-    "name": "Spoiled Supper",
-    "short_name": "Spoiled Supper",
+    "name": "Spoilt Supper",
+    "short_name": "Spoilt Supper",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#EBDDFF",
     "theme_color": "#EBDDFF",
-    "description": "Race to build a complete meal while avoiding the spoiled cards.",
+    "description": "Race to build a complete meal while avoiding the spoilt cards.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

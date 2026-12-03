@@ -2,24 +2,24 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-/// Reveals that [child], a card, is Spoiled, by shaking it a few times
-/// over [duration], settling as it ends, with a "Spoiled!" callout across
+/// Reveals that [child], a card, is Spoilt, by shaking it a few times
+/// over [duration], settling as it ends, with a "Spoilt!" callout across
 /// it in the `displaySmall` text style, which is reserved for it.
 ///
 /// It shakes from when it's first shown, so show it as the card is
 /// revealed. It doesn't shake if animations are disabled.
 ///
 /// The callout is left out of the semantics tree, since it's only for
-/// show, so whoever shows the card should announce that it's Spoiled.
-class SpoiledReveal extends StatelessWidget {
+/// show, so whoever shows the card should announce that it's Spoilt.
+class SpoiltReveal extends StatelessWidget {
   /// How long the card shakes for.
   final Duration duration;
 
   /// The card being revealed.
   final Widget child;
 
-  /// Reveals that [child] is Spoiled, shaking it for [duration].
-  const SpoiledReveal({
+  /// Reveals that [child] is Spoilt, shaking it for [duration].
+  const SpoiltReveal({
     super.key,
     required this.duration,
     required this.child,
@@ -62,7 +62,7 @@ class SpoiledReveal extends StatelessWidget {
                       vertical: 4,
                     ),
                     child: Text(
-                      'Spoiled!',
+                      'Spoilt!',
                       // Keeps the callout from outgrowing the screen with a
                       // larger text size, since it's only for show.
                       textScaler: TextScaler.noScaling,

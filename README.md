@@ -1,9 +1,9 @@
-# Spoiled Supper
+# Spoilt Supper
 
-**Spoiled Supper** is a from-scratch Flutter recreation of the 1983 Orchard
+**Spoilt Supper** is a from-scratch Flutter recreation of the 1983 Orchard
 Toys / Macdonald 345 card game *Tummy Ache*. Players race to build a complete
 meal on their place-setting board (Main, Drink, two Sides, Dessert) by drawing
-cards from a shared pile, while avoiding — or laughing at — the "Spoiled"
+cards from a shared pile, while avoiding — or laughing at — the "Spoilt"
 cards mixed into the deck.
 
 Ships as a web app first, designed for desktop screen sizes, with a
@@ -172,7 +172,7 @@ browser's developer console.
 These names are fixed and won't change in future versions, so a folder you
 prepare now keeps working. Add any of the supported extensions.
 
-| Category     | Card            | File name         | Spoiled? |
+| Category     | Card            | File name         | Spoilt? |
 |--------------|-----------------|-------------------|----------|
 | Carbohydrate | Baked Potato    | `baked-potato`    |          |
 | Carbohydrate | Boiled Potatoes | `boiled-potatoes` |          |
@@ -235,7 +235,7 @@ A short summary of the decisions that shape this codebase — see
 - **Access control (v0.5.0)** — a shared, env-configured passcode is
   required to *create* a room; joining an existing room by code stays open.
 - **Typography** — **Caprasimo** (Google Fonts) reserved for three fixed,
-  dramatic moments (home-screen title, win-screen headline, Spoiled reveal
+  dramatic moments (home-screen title, win-screen headline, Spoilt reveal
   callout); **Fredoka** (Google Fonts) for everything else — card labels,
   buttons, selectors, turn banner, action log, settings text, and any
   persistent in-game headers.
@@ -247,7 +247,7 @@ A short summary of the decisions that shape this codebase — see
 
 - This repository contains **no** Orchard Toys / Macdonald 345 artwork,
   branding, or trademarks.
-- Spoiled Supper is an independent, fan-made project and is not affiliated
+- Spoilt Supper is an independent, fan-made project and is not affiliated
   with, endorsed by, or sponsored by Orchard Toys or Macdonald 345.
 - Default cards are original placeholders (plain background, category
   colour, food name as text).

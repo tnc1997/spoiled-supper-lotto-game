@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return CardImages(
       child: MaterialApp(
-        title: 'Spoiled Supper',
+        title: 'Spoilt Supper',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           textTheme: TextTheme(
