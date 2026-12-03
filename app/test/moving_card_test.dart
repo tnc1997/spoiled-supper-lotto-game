@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/card_aspect_ratio.dart';
-import 'package:spoiled_supper_lotto_game/game_notifier.dart';
-import 'package:spoiled_supper_lotto_game/game_scope.dart';
-import 'package:spoiled_supper_lotto_game/moving_card.dart';
-import 'package:spoiled_supper_lotto_game/plate.dart';
+import 'package:spoilt_supper_lotto_game/card_aspect_ratio.dart';
+import 'package:spoilt_supper_lotto_game/game_notifier.dart';
+import 'package:spoilt_supper_lotto_game/game_scope.dart';
+import 'package:spoilt_supper_lotto_game/moving_card.dart';
+import 'package:spoilt_supper_lotto_game/plate.dart';
 
 void main() {
   group(

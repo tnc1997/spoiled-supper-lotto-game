@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/spoiled_reveal.dart';
+import 'package:spoilt_supper_lotto_game/spoilt_reveal.dart';
 
 void main() {
   group(
-    'SpoiledReveal',
+    'SpoiltReveal',
     () {
       const duration = Duration(milliseconds: 600);
       const cardKey = Key('card');
@@ -24,7 +24,7 @@ void main() {
                 textScaler: textScaler,
               ),
               child: const Center(
-                child: SpoiledReveal(
+                child: SpoiltReveal(
                   duration: duration,
                   child: SizedBox(key: cardKey, width: 120, height: 180),
                 ),
@@ -37,7 +37,7 @@ void main() {
       /// How far the card is from where it rests, sideways.
       double shakeOf(WidgetTester tester) {
         return tester.getCenter(find.byKey(cardKey)).dx -
-            tester.getCenter(find.byType(SpoiledReveal)).dx;
+            tester.getCenter(find.byType(SpoiltReveal)).dx;
       }
 
       testWidgets(
@@ -46,9 +46,9 @@ void main() {
           await pumpReveal(tester);
 
           expect(
-            tester.widget<Text>(find.text('Spoiled!')).style?.fontSize,
+            tester.widget<Text>(find.text('Spoilt!')).style?.fontSize,
             Theme.of(
-              tester.element(find.byType(SpoiledReveal)),
+              tester.element(find.byType(SpoiltReveal)),
             ).textTheme.displaySmall?.fontSize,
           );
         },
@@ -75,7 +75,7 @@ void main() {
           await tester.pump(duration ~/ 16);
 
           expect(shakeOf(tester), moreOrLessEquals(0));
-          expect(find.text('Spoiled!'), findsOneWidget);
+          expect(find.text('Spoilt!'), findsOneWidget);
         },
       );
 
@@ -84,11 +84,11 @@ void main() {
         (tester) async {
           await pumpReveal(tester);
 
-          final size = tester.getSize(find.text('Spoiled!'));
+          final size = tester.getSize(find.text('Spoilt!'));
 
           await pumpReveal(tester, textScaler: const TextScaler.linear(2));
 
-          expect(tester.getSize(find.text('Spoiled!')), size);
+          expect(tester.getSize(find.text('Spoilt!')), size);
         },
       );
 
@@ -97,7 +97,7 @@ void main() {
         (tester) async {
           await pumpReveal(tester);
 
-          expect(find.bySemanticsLabel('Spoiled!'), findsNothing);
+          expect(find.bySemanticsLabel('Spoilt!'), findsNothing);
         },
       );
     },

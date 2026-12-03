@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
-import 'package:spoiled_supper_lotto_game/card_image_name.dart';
+import 'package:spoilt_supper_lotto_game/card_image_name.dart';
 
 void main() {
   group(

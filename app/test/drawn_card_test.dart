@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart' hide Card;
-import 'package:spoiled_supper_lotto_game/card.dart';
-import 'package:spoiled_supper_lotto_game/card_back.dart';
-import 'package:spoiled_supper_lotto_game/drawn_card.dart';
-import 'package:spoiled_supper_lotto_game/flipping_card.dart';
-import 'package:spoiled_supper_lotto_game/game_notifier.dart';
-import 'package:spoiled_supper_lotto_game/game_scope.dart';
-import 'package:spoiled_supper_lotto_game/moving_card.dart';
-import 'package:spoiled_supper_lotto_game/plate.dart';
-import 'package:spoiled_supper_lotto_game/spoiled_reveal.dart';
+import 'package:spoilt_supper_lotto_game/card.dart';
+import 'package:spoilt_supper_lotto_game/card_back.dart';
+import 'package:spoilt_supper_lotto_game/drawn_card.dart';
+import 'package:spoilt_supper_lotto_game/flipping_card.dart';
+import 'package:spoilt_supper_lotto_game/game_notifier.dart';
+import 'package:spoilt_supper_lotto_game/game_scope.dart';
+import 'package:spoilt_supper_lotto_game/moving_card.dart';
+import 'package:spoilt_supper_lotto_game/plate.dart';
+import 'package:spoilt_supper_lotto_game/spoilt_reveal.dart';
 
 void main() {
   group(
@@ -29,7 +29,7 @@ void main() {
       );
       const fishBone = engine.Card(
         id: '3',
-        type: engine.CardType.spoiled,
+        type: engine.CardType.spoilt,
         category: engine.Category.main,
         name: 'Fish Bone',
       );
@@ -289,7 +289,7 @@ void main() {
       );
 
       testWidgets(
-        'discards a spoiled card whose slot is filled once it has been face '
+        'discards a spoilt card whose slot is filled once it has been face '
         'up for a moment',
         (tester) async {
           final notifier = notifierWith(
@@ -354,7 +354,7 @@ void main() {
       );
 
       testWidgets(
-        'reveals a spoiled card once it is face up',
+        'reveals a spoilt card once it is face up',
         (tester) async {
           final notifier = notifierWith(drawn: fishBone);
           await pumpDrawnCard(tester, notifier);
@@ -362,20 +362,20 @@ void main() {
           notifier.drawFromDrawPile();
           await tester.pump();
 
-          expect(find.byType(SpoiledReveal), findsNothing);
+          expect(find.byType(SpoiltReveal), findsNothing);
 
           await tester.pump(DrawnCard.flipDuration);
 
-          expect(find.byType(SpoiledReveal), findsOneWidget);
+          expect(find.byType(SpoiltReveal), findsOneWidget);
           expect(
-            tester.widget<SpoiledReveal>(find.byType(SpoiledReveal)).duration,
+            tester.widget<SpoiltReveal>(find.byType(SpoiltReveal)).duration,
             DrawnCard.holdDuration,
           );
         },
       );
 
       testWidgets(
-        'reveals a spoiled card straight away if animations are disabled',
+        'reveals a spoilt card straight away if animations are disabled',
         (tester) async {
           final notifier = notifierWith(drawn: fishBone);
           await pumpDrawnCard(tester, notifier, disableAnimations: true);
@@ -383,7 +383,7 @@ void main() {
           notifier.drawFromDrawPile();
           await tester.pump();
 
-          expect(find.byType(SpoiledReveal), findsOneWidget);
+          expect(find.byType(SpoiltReveal), findsOneWidget);
         },
       );
 
@@ -399,12 +399,12 @@ void main() {
           notifier.drawFromDrawPile();
           await tester.pumpAndSettle();
 
-          expect(find.byType(SpoiledReveal), findsNothing);
+          expect(find.byType(SpoiltReveal), findsNothing);
         },
       );
 
       testWidgets(
-        'does not reveal a spoiled card drawn from the discard pile',
+        'does not reveal a spoilt card drawn from the discard pile',
         (tester) async {
           final notifier = notifierWith(drawn: fishBone, onDiscardPile: true);
           await pumpDrawnCard(tester, notifier);
@@ -412,7 +412,7 @@ void main() {
           notifier.drawFromDiscardPile();
           await tester.pump();
 
-          expect(find.byType(SpoiledReveal), findsNothing);
+          expect(find.byType(SpoiltReveal), findsNothing);
         },
       );
 
@@ -553,7 +553,7 @@ void main() {
       );
 
       testWidgets(
-        'takes the callout on a revealed spoiled card with it to its slot',
+        'takes the callout on a revealed spoilt card with it to its slot',
         (tester) async {
           final notifier = notifierWith(drawn: fishBone);
           await pumpDrawnCard(tester, notifier);
@@ -567,12 +567,12 @@ void main() {
           expect(
             find.descendant(
               of: find.byType(MovingCard),
-              matching: find.text('Spoiled!'),
+              matching: find.text('Spoilt!'),
             ),
             findsOneWidget,
           );
           expect(
-            tester.widget<SpoiledReveal>(find.byType(SpoiledReveal)).duration,
+            tester.widget<SpoiltReveal>(find.byType(SpoiltReveal)).duration,
             Duration.zero,
           );
         },

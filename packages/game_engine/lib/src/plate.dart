@@ -24,7 +24,7 @@ class Plate {
   Card? operator [](Category category) => _slots[category];
 
   /// Whether every slot has a [CardType.standard] card, i.e. the meal is
-  /// complete. A [CardType.spoiled] card keeps its slot from counting.
+  /// complete. A [CardType.spoilt] card keeps its slot from counting.
   bool get isFull => Category.values
       .every((category) => _slots[category]?.type == CardType.standard);
 

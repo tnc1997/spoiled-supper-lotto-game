@@ -29,7 +29,7 @@ Object.assign(splash.style, {
 // screens.
 const icon = document.createElement('img');
 icon.src = 'icons/Icon-512.png';
-icon.alt = 'Spoiled Supper';
+icon.alt = 'Spoilt Supper';
 icon.width = 192;
 icon.height = 192;
 

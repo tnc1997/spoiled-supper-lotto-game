@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/card_aspect_ratio.dart';
-import 'package:spoiled_supper_lotto_game/card_frame.dart';
+import 'package:spoilt_supper_lotto_game/card_aspect_ratio.dart';
+import 'package:spoilt_supper_lotto_game/card_frame.dart';
 
 void main() {
   group(

@@ -13,14 +13,14 @@ import 'category_label.dart';
 /// no border or rounded corners, so that the parent can frame both alike,
 /// e.g. with a shadow.
 ///
-/// Spoiled cards use a muted version of the colour and are tagged
-/// "Spoiled", so they can be told apart without relying on colour alone.
+/// Spoilt cards use a muted version of the colour and are tagged
+/// "Spoilt", so they can be told apart without relying on colour alone.
 ///
 /// The card is laid out at [cardSize] and then scaled, keeping its shape,
 /// to fit the space its parent allows. In an unbounded parent it shows at
 /// [cardSize]. Its padding and text are sized for that layout.
 ///
-/// The "Spoiled" tag sits at the top, the category at the bottom, and the
+/// The "Spoilt" tag sits at the top, the category at the bottom, and the
 /// name, one word per line so words are never split, in the centre.
 ///
 /// Like the text on a card image, the text ignores the system text scale
@@ -35,14 +35,14 @@ class PlaceholderCard extends StatelessWidget {
   /// Shows [card].
   const PlaceholderCard({super.key, required this.card});
 
-  bool get _isSpoiled => card.type == engine.CardType.spoiled;
+  bool get _isSpoilt => card.type == engine.CardType.spoilt;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
     var baseColor = HSLColor.fromColor(card.category.color);
-    if (_isSpoiled) {
+    if (_isSpoilt) {
       baseColor = baseColor.withSaturation(baseColor.saturation * 0.6);
     }
 
@@ -71,8 +71,8 @@ class PlaceholderCard extends StatelessWidget {
                 // Holds the tag's space on standard cards too, so that
                 // every name sits at the same height.
                 Visibility.maintain(
-                  visible: _isSpoiled,
-                  child: Text('SPOILED', style: labelStyle),
+                  visible: _isSpoilt,
+                  child: Text('SPOILT', style: labelStyle),
                 ),
                 Column(
                   children: [

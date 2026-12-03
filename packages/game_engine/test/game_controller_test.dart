@@ -27,13 +27,13 @@ void main() {
       );
       const fishBone = Card(
         id: '4',
-        type: CardType.spoiled,
+        type: CardType.spoilt,
         category: Category.main,
         name: 'Fish Bone',
       );
       const leatherBoot = Card(
         id: '5',
-        type: CardType.spoiled,
+        type: CardType.spoilt,
         category: Category.main,
         name: 'Leather Boot',
       );
@@ -63,7 +63,7 @@ void main() {
       );
       const pondWater = Card(
         id: '10',
-        type: CardType.spoiled,
+        type: CardType.spoilt,
         category: Category.drink,
         name: 'Pond Water',
       );
@@ -732,7 +732,7 @@ void main() {
 
               /// Plays a whole game seeded with [seed], choosing randomly
               /// whenever the rules give a choice, except that a food card
-              /// always replaces a spoiled card, so that the game ends.
+              /// always replaces a spoilt card, so that the game ends.
               ///
               /// Calls [onMove] after every draw and every play.
               GameController play(
@@ -771,7 +771,7 @@ void main() {
                     controller.placeDrawnCard();
                   } else if (!controller.canPlaceDrawnCard) {
                     controller.discardDrawnCard();
-                  } else if (kept!.type == CardType.spoiled ||
+                  } else if (kept!.type == CardType.spoilt ||
                       random.nextBool()) {
                     controller.placeDrawnCard();
                   } else {
@@ -1023,7 +1023,7 @@ void main() {
               () {
                 final players = playersOf(count);
                 // Every card drawn is a main, and every main slot holds a
-                // spoiled card, so every drawn card can be discarded.
+                // spoilt card, so every drawn card can be discarded.
                 final controller = GameController(
                   players: players,
                   plates: {
@@ -1244,7 +1244,7 @@ void main() {
           );
 
           test(
-            'is null while a full plate has a spoiled card',
+            'is null while a full plate has a spoilt card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -1278,7 +1278,7 @@ void main() {
           );
 
           test(
-            'is the current player once a food card replaces a spoiled card',
+            'is the current player once a food card replaces a spoilt card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -1297,7 +1297,7 @@ void main() {
           );
 
           test(
-            'is null once a spoiled card fills the last empty slot',
+            'is null once a spoilt card fills the last empty slot',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -1574,7 +1574,7 @@ void main() {
           );
 
           test(
-            'is true for a food card if its slot has a spoiled card',
+            'is true for a food card if its slot has a spoilt card',
             () {
               final controller = holding(
                 sausages,
@@ -1588,14 +1588,14 @@ void main() {
           );
 
           test(
-            'is true for a spoiled card if its slot is empty',
+            'is true for a spoilt card if its slot is empty',
             () {
               expect(holding(fishBone).canPlaceDrawnCard, isTrue);
             },
           );
 
           test(
-            'is false for a spoiled card if its slot has a food card',
+            'is false for a spoilt card if its slot has a food card',
             () {
               final controller = holding(
                 fishBone,
@@ -1609,7 +1609,7 @@ void main() {
           );
 
           test(
-            'is false for a spoiled card if its slot has a spoiled card',
+            'is false for a spoilt card if its slot has a spoilt card',
             () {
               final controller = holding(
                 fishBone,
@@ -1673,7 +1673,7 @@ void main() {
           );
 
           test(
-            'is false for a spoiled card if its slot is empty',
+            'is false for a spoilt card if its slot is empty',
             () {
               expect(holding(fishBone).canDiscardDrawnCard, isFalse);
             },
@@ -1694,7 +1694,7 @@ void main() {
           );
 
           test(
-            'is true for a food card if its slot has a spoiled card',
+            'is true for a food card if its slot has a spoilt card',
             () {
               final controller = holding(
                 sausages,
@@ -1708,7 +1708,7 @@ void main() {
           );
 
           test(
-            'is true for a spoiled card if its slot is filled',
+            'is true for a spoilt card if its slot is filled',
             () {
               final controller = holding(
                 fishBone,
@@ -2225,7 +2225,7 @@ void main() {
           );
 
           test(
-            'places a spoiled card on the plate if its slot is empty',
+            'places a spoilt card on the plate if its slot is empty',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2297,7 +2297,7 @@ void main() {
           );
 
           test(
-            'replaces a spoiled card with a food card',
+            'replaces a spoilt card with a food card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2316,7 +2316,7 @@ void main() {
           );
 
           test(
-            'puts a replaced spoiled card on top of the discard pile',
+            'puts a replaced spoilt card on top of the discard pile',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2353,7 +2353,7 @@ void main() {
           );
 
           test(
-            'places a spoiled card taken from the discard pile in its empty '
+            'places a spoilt card taken from the discard pile in its empty '
             'slot',
             () {
               final controller = GameController(
@@ -2576,7 +2576,7 @@ void main() {
           );
 
           test(
-            'throws for a spoiled card if its slot has a food card',
+            'throws for a spoilt card if its slot has a food card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2593,7 +2593,7 @@ void main() {
           );
 
           test(
-            'throws for a spoiled card if its slot has a spoiled card',
+            'throws for a spoilt card if its slot has a spoilt card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2633,7 +2633,7 @@ void main() {
           group(
             'if it throws',
             () {
-              /// Alice holds a spoiled card whose slot has a food card, so
+              /// Alice holds a spoilt card whose slot has a food card, so
               /// placing it throws.
               GameController refused() => GameController(
                     players: [alice, bob],
@@ -2736,7 +2736,7 @@ void main() {
           );
 
           test(
-            'discards a spoiled card if its slot has a food card',
+            'discards a spoilt card if its slot has a food card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2756,7 +2756,7 @@ void main() {
           );
 
           test(
-            'discards a spoiled card if its slot has a spoiled card',
+            'discards a spoilt card if its slot has a spoilt card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2775,7 +2775,7 @@ void main() {
           );
 
           test(
-            'lets the player keep a spoiled card over a food card',
+            'lets the player keep a spoilt card over a food card',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2814,7 +2814,7 @@ void main() {
           );
 
           test(
-            'puts a spoiled card taken from the discard pile back on it',
+            'puts a spoilt card taken from the discard pile back on it',
             () {
               final controller = GameController(
                 players: [alice, bob],
@@ -2908,7 +2908,7 @@ void main() {
           );
 
           test(
-            'throws for a spoiled card if its slot is empty',
+            'throws for a spoilt card if its slot is empty',
             () {
               final controller = GameController(
                 players: [alice, bob],

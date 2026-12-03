@@ -2,17 +2,17 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/action_log.dart';
-import 'package:spoiled_supper_lotto_game/card_frame.dart';
-import 'package:spoiled_supper_lotto_game/discard_pile.dart';
-import 'package:spoiled_supper_lotto_game/draw_pile.dart';
-import 'package:spoiled_supper_lotto_game/drawn_card.dart';
-import 'package:spoiled_supper_lotto_game/drawn_card_actions.dart';
-import 'package:spoiled_supper_lotto_game/empty_slot.dart';
-import 'package:spoiled_supper_lotto_game/game_notifier.dart';
-import 'package:spoiled_supper_lotto_game/game_scope.dart';
-import 'package:spoiled_supper_lotto_game/game_screen.dart';
-import 'package:spoiled_supper_lotto_game/plate.dart';
+import 'package:spoilt_supper_lotto_game/action_log.dart';
+import 'package:spoilt_supper_lotto_game/card_frame.dart';
+import 'package:spoilt_supper_lotto_game/discard_pile.dart';
+import 'package:spoilt_supper_lotto_game/draw_pile.dart';
+import 'package:spoilt_supper_lotto_game/drawn_card.dart';
+import 'package:spoilt_supper_lotto_game/drawn_card_actions.dart';
+import 'package:spoilt_supper_lotto_game/empty_slot.dart';
+import 'package:spoilt_supper_lotto_game/game_notifier.dart';
+import 'package:spoilt_supper_lotto_game/game_scope.dart';
+import 'package:spoilt_supper_lotto_game/game_screen.dart';
+import 'package:spoilt_supper_lotto_game/plate.dart';
 
 void main() {
   group(

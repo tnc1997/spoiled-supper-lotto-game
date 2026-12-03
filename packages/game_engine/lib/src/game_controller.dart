@@ -306,15 +306,15 @@ class GameController implements Game {
   /// begins.
   ///
   /// Throws a [StateError] if the game is over, if no card has been drawn,
-  /// or if the drawn card is [CardType.spoiled] and the slot already has a
-  /// card, since a spoiled card can only go into an empty slot.
+  /// or if the drawn card is [CardType.spoilt] and the slot already has a
+  /// card, since a spoilt card can only go into an empty slot.
   void placeDrawnCard() {
     _requireGameNotOver();
     final card = _requireDrawnCard();
 
     if (!canPlaceDrawnCard) {
       throw StateError(
-        'A spoiled card must be discarded if the '
+        'A spoilt card must be discarded if the '
         '${card.category.name} slot is filled',
       );
     }

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/home_screen.dart';
+import 'package:spoilt_supper_lotto_game/home_screen.dart';
 
 void main() {
   group(
@@ -29,7 +29,7 @@ void main() {
         (tester) async {
           await pumpHomeScreen(tester);
 
-          expect(find.text('Spoiled Supper'), findsOneWidget);
+          expect(find.text('Spoilt Supper'), findsOneWidget);
         },
       );
 
@@ -38,7 +38,7 @@ void main() {
         (tester) async {
           await pumpHomeScreen(tester);
 
-          final title = tester.widget<Text>(find.text('Spoiled Supper'));
+          final title = tester.widget<Text>(find.text('Spoilt Supper'));
 
           expect(title.style?.fontFamily, displayLarge.fontFamily);
         },
@@ -50,8 +50,8 @@ void main() {
           await pumpHomeScreen(tester);
 
           expect(
-            tester.getSemantics(find.text('Spoiled Supper')),
-            matchesSemantics(label: 'Spoiled Supper', isHeader: true),
+            tester.getSemantics(find.text('Spoilt Supper')),
+            matchesSemantics(label: 'Spoilt Supper', isHeader: true),
           );
         },
       );

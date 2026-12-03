@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
-import 'package:spoiled_supper_lotto_game/game_notifier.dart';
-import 'package:spoiled_supper_lotto_game/played_card.dart';
+import 'package:spoilt_supper_lotto_game/game_notifier.dart';
+import 'package:spoilt_supper_lotto_game/played_card.dart';
 
 void main() {
   group(
@@ -9,7 +9,7 @@ void main() {
     () {
       const fishBone = engine.Card(
         id: '1',
-        type: engine.CardType.spoiled,
+        type: engine.CardType.spoilt,
         category: engine.Category.main,
         name: 'Fish Bone',
       );

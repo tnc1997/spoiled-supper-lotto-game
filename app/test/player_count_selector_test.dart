@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/player_count_selector.dart';
+import 'package:spoilt_supper_lotto_game/player_count_selector.dart';
 
 void main() {
   group(

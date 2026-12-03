@@ -35,16 +35,16 @@ void main() {
           );
 
           test(
-            'can be spoiled',
+            'can be spoilt',
             () {
-              const spoiled = Card(
+              const spoilt = Card(
                 id: '2',
-                type: CardType.spoiled,
+                type: CardType.spoilt,
                 category: Category.main,
                 name: 'Fish Bone',
               );
 
-              expect(spoiled.type, CardType.spoiled);
+              expect(spoilt.type, CardType.spoilt);
             },
           );
         },
@@ -61,16 +61,16 @@ void main() {
           );
 
           test(
-            'applies to spoiled cards too',
+            'applies to spoilt cards too',
             () {
-              const spoiled = Card(
+              const spoilt = Card(
                 id: '2',
-                type: CardType.spoiled,
+                type: CardType.spoilt,
                 category: Category.main,
                 name: 'Fish Bone',
               );
 
-              expect(spoiled.category, Category.main);
+              expect(spoilt.category, Category.main);
             },
           );
         },
@@ -124,7 +124,7 @@ void main() {
             () {
               const other = Card(
                 id: '1',
-                type: CardType.spoiled,
+                type: CardType.spoilt,
                 category: Category.main,
                 name: 'Sausages',
               );

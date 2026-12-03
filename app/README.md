@@ -1,6 +1,6 @@
-# Spoiled Supper — App
+# Spoilt Supper — App
 
-This is the Flutter client for **Spoiled Supper**, a from-scratch recreation
+This is the Flutter client for **Spoilt Supper**, a from-scratch recreation
 of the 1983 Orchard Toys / Macdonald 345 card game *Tummy Ache*. For the
 project overview, roadmap, repository layout, and full design rationale, see
 the [top-level README](../README.md) and

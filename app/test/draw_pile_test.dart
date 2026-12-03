@@ -2,11 +2,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/card_aspect_ratio.dart';
-import 'package:spoiled_supper_lotto_game/card_frame.dart';
-import 'package:spoiled_supper_lotto_game/draw_pile.dart';
-import 'package:spoiled_supper_lotto_game/game_notifier.dart';
-import 'package:spoiled_supper_lotto_game/game_scope.dart';
+import 'package:spoilt_supper_lotto_game/card_aspect_ratio.dart';
+import 'package:spoilt_supper_lotto_game/card_frame.dart';
+import 'package:spoilt_supper_lotto_game/draw_pile.dart';
+import 'package:spoilt_supper_lotto_game/game_notifier.dart';
+import 'package:spoilt_supper_lotto_game/game_scope.dart';
 
 void main() {
   group(
@@ -20,7 +20,7 @@ void main() {
       );
       const pondWater = engine.Card(
         id: '2',
-        type: engine.CardType.spoiled,
+        type: engine.CardType.spoilt,
         category: engine.Category.drink,
         name: 'Pond Water',
       );

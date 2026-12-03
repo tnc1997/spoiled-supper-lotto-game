@@ -3,7 +3,7 @@ import 'card_type.dart';
 import 'category.dart';
 
 /// The full 30-card deck confirmed against the maintainer's physical 1983
-/// copy: 20 [CardType.standard] cards and 10 [CardType.spoiled] cards, 4
+/// copy: 20 [CardType.standard] cards and 10 [CardType.spoilt] cards, 4
 /// and 2 per [Category] respectively.
 ///
 /// Each card's [Card.id] is a fixed UUID assigned once and never
@@ -132,61 +132,61 @@ const _deck = <Card>[
   ),
   Card(
     id: '382584f7-3ae8-4dea-b256-41f8dd660e1d',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.dessert,
     name: 'Apple Core',
   ),
   Card(
     id: 'e67b07fc-f48e-4424-aabb-c4a2cdde911f',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.dessert,
     name: 'Banana Skin',
   ),
   Card(
     id: '1c76b18e-8985-4adf-88d5-8c7d688f2854',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.vegetable,
     name: 'Dandelions',
   ),
   Card(
     id: '85f44a37-1024-4812-be5f-ff79c832837c',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.vegetable,
     name: 'Mouldy Lettuce',
   ),
   Card(
     id: '22407c27-1682-4fca-b9b9-015208b86f18',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.main,
     name: 'Fish Bone',
   ),
   Card(
     id: '4d83670e-8428-497a-b29f-8e94813b77d7',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.main,
     name: 'Leather Boot',
   ),
   Card(
     id: 'd31b5b5c-a78a-4803-a61e-3ddd82f4c866',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.carbohydrate,
     name: 'Mouldy Potato',
   ),
   Card(
     id: 'e821e21f-16d7-4a89-871c-49ad3679fbb5',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.carbohydrate,
     name: 'Potato Peelings',
   ),
   Card(
     id: '43b3489f-d940-4980-8df5-bb669c751c3b',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.drink,
     name: 'Bug Soda',
   ),
   Card(
     id: '04c69c46-f6e4-4fde-aa98-5ca02b2c46de',
-    type: CardType.spoiled,
+    type: CardType.spoilt,
     category: Category.drink,
     name: 'Pond Water',
   ),

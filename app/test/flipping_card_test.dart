@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_engine/game_engine.dart' as engine;
 import 'package:material_ui/material_ui.dart' hide Card;
-import 'package:spoiled_supper_lotto_game/card.dart';
-import 'package:spoiled_supper_lotto_game/card_back.dart';
-import 'package:spoiled_supper_lotto_game/card_frame.dart';
-import 'package:spoiled_supper_lotto_game/flipping_card.dart';
+import 'package:spoilt_supper_lotto_game/card.dart';
+import 'package:spoilt_supper_lotto_game/card_back.dart';
+import 'package:spoilt_supper_lotto_game/card_frame.dart';
+import 'package:spoilt_supper_lotto_game/flipping_card.dart';
 
 void main() {
   group(

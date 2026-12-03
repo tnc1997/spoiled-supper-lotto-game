@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:spoiled_supper_lotto_game/card_images_button.dart';
-import 'package:spoiled_supper_lotto_game/player_count_selector.dart';
-import 'package:spoiled_supper_lotto_game/player_name_field.dart';
-import 'package:spoiled_supper_lotto_game/setup_screen.dart';
+import 'package:spoilt_supper_lotto_game/card_images_button.dart';
+import 'package:spoilt_supper_lotto_game/player_count_selector.dart';
+import 'package:spoilt_supper_lotto_game/player_name_field.dart';
+import 'package:spoilt_supper_lotto_game/setup_screen.dart';
 
 void main() {
   group(

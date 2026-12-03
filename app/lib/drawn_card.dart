@@ -8,7 +8,7 @@ import 'game_notifier.dart';
 import 'game_scope.dart';
 import 'moving_card.dart';
 import 'plate.dart';
-import 'spoiled_reveal.dart';
+import 'spoilt_reveal.dart';
 
 /// Shows the card the current player has drawn, from the closest
 /// [GameScope], turning it over from face down to face up as it's drawn,
@@ -25,8 +25,8 @@ import 'spoiled_reveal.dart';
 /// discard pile with [discardPileKey], and is then placed or discarded, so
 /// that the player sees where it went before their turn ends.
 ///
-/// A Spoiled card drawn from the draw pile is revealed with a
-/// [SpoiledReveal] once it's face up. One from the discard pile isn't,
+/// A Spoilt card drawn from the draw pile is revealed with a
+/// [SpoiltReveal] once it's face up. One from the discard pile isn't,
 /// since it was already face up.
 ///
 /// While no card has been drawn, it keeps its space on the table, empty,
@@ -80,7 +80,7 @@ class DrawnCard extends StatelessWidget {
     // to turn over.
     final shouldFlip = !MediaQuery.disableAnimationsOf(context) &&
         game.drawnFrom != engine.Pile.discard;
-    final isSpoiledReveal = card?.type == engine.CardType.spoiled &&
+    final isSpoiltReveal = card?.type == engine.CardType.spoilt &&
         game.drawnFrom == engine.Pile.draw;
 
     final size = Size(cardWidth, cardWidth / cardAspectRatio);
@@ -135,10 +135,10 @@ class DrawnCard extends StatelessWidget {
                           : 'Drawn card',
                       // Keeps turning the card over on the way, if it was
                       // chosen to be played before it was face up, and
-                      // keeps a revealed Spoiled card's callout, without
+                      // keeps a revealed Spoilt card's callout, without
                       // shaking it again.
-                      child: isSpoiledReveal && progress == 1
-                          ? SpoiledReveal(
+                      child: isSpoiltReveal && progress == 1
+                          ? SpoiltReveal(
                               duration: Duration.zero,
                               child: flippingCard,
                             )
@@ -149,8 +149,8 @@ class DrawnCard extends StatelessWidget {
 
                 final drawnCard = _drawnCard(card, progress);
 
-                return isSpoiledReveal && progress == 1
-                    ? SpoiledReveal(duration: holdDuration, child: drawnCard)
+                return isSpoiltReveal && progress == 1
+                    ? SpoiltReveal(duration: holdDuration, child: drawnCard)
                     : drawnCard;
               },
             ),
