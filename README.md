@@ -96,7 +96,7 @@ flutter run -d chrome
 See [`app/README.md`](app/README.md) for more detail on the Flutter client,
 including build and test commands.
 
-### Deploying
+### Deploying the app
 
 Every push to `main` builds the web app and deploys it to GitHub Pages at
 [spoiltsupper.thomasclark.app](https://spoiltsupper.thomasclark.app), using
