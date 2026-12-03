@@ -96,6 +96,18 @@ flutter run -d chrome
 See [`app/README.md`](app/README.md) for more detail on the Flutter client,
 including build and test commands.
 
+### Deploying
+
+Every push to `main` builds the web app and deploys it to GitHub Pages at
+[spoiltsupper.thomasclark.app](https://spoiltsupper.thomasclark.app), using
+the [Deploy workflow](.github/workflows/deploy.yml). To deploy a fork, set
+your fork's Pages source to **GitHub Actions** in its repository settings.
+
+The web build is a static site, so it runs on any static host too. Build it
+with `flutter build web` in `app/` and serve `app/build/web`. If the site
+isn't served from the root of its domain, pass the path with `--base-href`,
+e.g. `flutter build web --base-href /spoilt-supper/`.
+
 ---
 
 ## Using Your Own Card Images
