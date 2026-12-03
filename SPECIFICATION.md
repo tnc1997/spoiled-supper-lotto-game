@@ -62,7 +62,7 @@ Fredoka   → everything else (headlineLarge/Medium/Small,
 code and can be reused by the server later without a rewrite.
 
 ```
-spoilt_supper/
+spoilt-supper-lotto-game/
 ├── packages/
 │   └── game_engine/     # pure Dart: Card, Category, Player, GameController, rules
 ├── app/                 # Flutter client
