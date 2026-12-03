@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
         working-directory: app
-      - name: Set up Pages
+      - name: Set up GitHub Pages
         id: pages
         uses: actions/configure-pages@v5
       - name: Build
