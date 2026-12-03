@@ -57,7 +57,7 @@ stays decoupled from UI code and can be reused by a server later without a
 rewrite:
 
 ```
-spoiled-supper-lotto-game/
+spoilt-supper-lotto-game/
 ├── packages/
 │   └── game_engine/     # pure Dart: Card, Category, Player, GameController, rules
 ├── app/                 # Flutter client (web first, then PWA/desktop/mobile)
