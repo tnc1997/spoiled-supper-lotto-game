@@ -101,7 +101,10 @@ including build and test commands.
 Every push to `main` builds the web app and deploys it to GitHub Pages at
 [spoiltsupper.thomasclark.app](https://spoiltsupper.thomasclark.app), using
 the [Deploy workflow](.github/workflows/deploy.yml). To deploy a fork, set
-your fork's Pages source to **GitHub Actions** in its repository settings.
+your fork's Pages source to **GitHub Actions** in its repository settings,
+and enable workflows in its **Actions** tab, as GitHub disables them on
+forks. To redeploy without a push, e.g. after changing the custom domain,
+run the Deploy workflow from the **Actions** tab.
 
 The web build is a static site, so it runs on any static host too. Build it
 with `flutter build web` in `app/` and serve `app/build/web`. If the site
