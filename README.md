@@ -249,11 +249,11 @@ A short summary of the decisions that shape this codebase — see
   own instance.
 - **Access control (v0.5.0)** — a shared, env-configured passcode is
   required to *create* a room; joining an existing room by code stays open.
-- **Typography** — **Caprasimo** (Google Fonts) reserved for three fixed,
-  dramatic moments (home-screen title, win-screen headline, Spoilt reveal
-  callout); **Fredoka** (Google Fonts) for everything else — card labels,
-  buttons, selectors, turn banner, action log, settings text, and any
-  persistent in-game headers.
+- **Typography** — **Caprasimo** (Google Fonts) reserved for two fixed,
+  dramatic moments (home-screen title, Spoilt reveal callout); **Fredoka**
+  (Google Fonts) for everything else — card labels, buttons, selectors, turn
+  banner (including the winner's announcement), action log, settings text,
+  and any persistent in-game headers.
 - **License** — MIT.
 
 ---
