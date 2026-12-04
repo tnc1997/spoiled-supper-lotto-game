@@ -49,7 +49,8 @@ player can see or do should update the checklist to match.
 - [ ] Names typed before changing the player count are kept.
 - [ ] Each name field is marked "Optional". Leaving one empty starts the
       game with the default name, e.g. "Player 2".
-- [ ] Pressing Enter in a name field moves to the next field.
+- [ ] Pressing Enter in a name field moves to the next field. In the last
+      field, Enter takes the focus off the field without starting the game.
 - [ ] Giving two players the same name, ignoring case, shows "Another
       player is called *name*. Add an initial to tell them apart." under
       both fields, each naming the other player, and disables **Start**. Changing either name clears the error and
@@ -119,8 +120,10 @@ it from the discard pile.
 - [ ] While the last card drawn from the draw pile is being played, the
       draw pile is marked "Empty", shows "0 cards" and can't be pressed.
 - [ ] Once that card has been played, every card under the discard pile's
-      top card is shuffled into the draw pile, and the top card stays face
-      up on the discard pile.
+      top card moves to the draw pile: the draw pile's count goes up by
+      that many, the discard pile shows "1 card", and its top card stays
+      face up. The draw pile's order can't be seen, so this doesn't check
+      that the moved cards are shuffled.
 
 ### Winning
 
@@ -196,7 +199,8 @@ And also:
       allows and back, reflows the layout without losing the game's state,
       including mid-animation.
 - [ ] At 1920×1080 with the browser zoom at 200%, everything is still
-      usable without horizontal scrolling.
+      usable without horizontal scrolling, and the text on the cards is
+      still readable: at least as large as the action log's.
 
 ## Browsers
 
@@ -248,7 +252,8 @@ loaded, then Enter on "Enable accessibility".
       the discard pile with its top card.
 - [ ] A drawn card is read out once it's face up, e.g. "Drawn card, Fish
       Fingers, Main", or "Drawn card, Fish Bone, Main, Spoilt" for a Spoilt
-      card.
+      card. While it's still turning over, it may first be read as just
+      "Drawn card".
 - [ ] After each play, the card played and then whose turn it is are read
       out, e.g. "*name* placed Fish Fingers. *name*'s turn".
 - [ ] The win is read out with the card that won it, e.g. "*name* placed
