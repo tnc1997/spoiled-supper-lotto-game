@@ -47,6 +47,9 @@ by the v0.2.0 PWA via Safari's "Add to Home Screen."
 For the full design rationale behind these decisions, see
 [`SPECIFICATION.md`](SPECIFICATION.md).
 
+Before each release, the web app is tested by hand against the checklist in
+[Quality Assurance](docs/quality-assurance.md).
+
 ---
 
 ## Repository Layout
@@ -179,8 +182,8 @@ you open the app.
 
 If an image can't be read or decoded, e.g. because the file is damaged or
 was moved after you chose it, that card is shown as a placeholder and the
-others are unaffected. The error, naming the file, is written to the
-browser's developer console.
+others are unaffected. The number of cards the app tells you it found
+images for leaves it out.
 
 ### Card image file names
 
