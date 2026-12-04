@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:cross_file/cross_file.dart';
@@ -106,7 +107,7 @@ void main() {
 
       /// A file named [name] that can't be read, since it doesn't exist.
       XFile unreadableFileOf(String name) {
-        return XFile('missing/$name');
+        return XFile('missing${Platform.pathSeparator}$name');
       }
 
       /// Loads [files], disposing of the images after the test.
