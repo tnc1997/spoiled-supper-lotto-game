@@ -20,7 +20,10 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Spoilt Supper',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.red,
+            dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+          ),
           textTheme: TextTheme(
             displayLarge: GoogleFonts.caprasimo(),
             displayMedium: GoogleFonts.caprasimo(),

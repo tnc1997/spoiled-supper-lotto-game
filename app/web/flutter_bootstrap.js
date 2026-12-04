@@ -9,7 +9,7 @@
 // `ColorScheme.fromSeed` in app/lib/main.dart, as are the background in
 // app/assets/icon/icon.svg and the colours in manifest.json. Keep them in
 // step.
-const background = '#EBDDFF';
+const background = '#DC3128';
 
 // The page shares the splash's background, so that nothing flashes if the
 // splash is removed a moment before the app's first frame.
