@@ -32,7 +32,9 @@ player can see or do should update the checklist to match.
 ### Home screen
 
 - [ ] While the app loads, a splash screen shows the app icon, a white knife
-      and fork, on a red background, with no white flash before or after it.
+      and fork, on a red background. From the moment the page appears until
+      the home screen replaces the splash, the background is red, with no
+      blank white page in between.
 - [ ] The browser tab shows the title "Spoilt Supper" and the app icon as
       its favicon.
 - [ ] The home screen shows the "Spoilt Supper" title and a **Play** button.
@@ -48,9 +50,9 @@ player can see or do should update the checklist to match.
 - [ ] Each name field is marked "Optional". Leaving one empty starts the
       game with the default name, e.g. "Player 2".
 - [ ] Pressing Enter in a name field moves to the next field.
-- [ ] Giving two players the same name shows "Another player is called
-      *name*. Add an initial to tell them apart." under the field, and
-      disables **Start**. Changing either name clears the error and
+- [ ] Giving two players the same name, ignoring case, shows "Another
+      player is called *name*. Add an initial to tell them apart." under
+      both fields, each naming the other player, and disables **Start**. Changing either name clears the error and
       enables **Start** again.
 - [ ] Pressing **Start** opens the game, titled **Pass & Play**, with the
       first player's turn shown as "*name*'s turn".
@@ -62,6 +64,11 @@ player can see or do should update the checklist to match.
 Each game is shuffled, so some of these only come up during play. Play as
 many games as it takes to tick every item, using 2 players to get through
 the deck quickly.
+
+You play every seat, so you can steer a game towards an item you still
+need. For example, choose **Discard** whenever it's offered to make a game
+last longer, or discard a card the next player needs so that they can take
+it from the discard pile.
 
 ### Drawing
 
@@ -102,16 +109,18 @@ the deck quickly.
 
 - [ ] Each card played is added to the action log above the table, e.g.
       "*name* placed Fish Fingers" or "*name* discarded Leather Boot".
-- [ ] A long entry stays on one line, without moving the table.
+- [ ] With a 20-character player name, the longest allowed, and the window
+      narrowed to about 600px wide, an entry such as "*name* discarded
+      Potato Peelings" is cut off with "…" on one line, and the table
+      doesn't move.
 
 ### Refilling the Draw Pile
 
-- [ ] When a play empties the draw pile and the discard pile has 2 or more
-      cards, every card under the discard pile's top card is shuffled into
-      the draw pile, and the top card stays face up on the discard pile.
-- [ ] If the draw pile is empty and the discard pile has 1 card or none,
-      the draw pile is marked "Empty" and can't be pressed, and the next
-      player draws from the discard pile.
+- [ ] While the last card drawn from the draw pile is being played, the
+      draw pile is marked "Empty", shows "0 cards" and can't be pressed.
+- [ ] Once that card has been played, every card under the discard pile's
+      top card is shuffled into the draw pile, and the top card stays face
+      up on the discard pile.
 
 ### Winning
 
@@ -134,8 +143,9 @@ the deck quickly.
 ## Your Own Card Images
 
 Prepare a folder of images as described in
-[Using Your Own Card Images](../README.md#using-your-own-card-images), with
-images for some cards, not all, and at least one image that isn't 5:8.
+[Using Your Own Card Images](https://github.com/tnc1997/spoilt-supper-lotto-game#using-your-own-card-images),
+with images for some cards, not all, at least one image that isn't 5:8, and
+an image that isn't named after a card, e.g. `holiday.png`.
 
 - [ ] The setup screen asks "Do you have your own card images?", with a
       **Choose card images** button.
@@ -147,13 +157,15 @@ images for some cards, not all, and at least one image that isn't 5:8.
       placeholder. An image that isn't 5:8 is cropped from its centre, not
       stretched.
 - [ ] Choosing images again replaces the old ones.
-- [ ] Choosing only files that aren't named after a card shows "None of the
-      files you chose are named after a card, so your card images are
-      unchanged.", and the previous images are kept.
+- [ ] Choosing only images that aren't named after a card, e.g.
+      `holiday.png`, shows "None of the files you chose are named after a
+      card, so your card images are unchanged.", and the previous images are
+      kept. The file picker only offers `.png`, `.jpg`, `.jpeg` and `.webp`
+      files.
 - [ ] Cancelling the file picker keeps the previous images, with no message.
 - [ ] A damaged image, e.g. a text file renamed to `fish-fingers.png`, is
-      shown as a placeholder, the other images still show, and the browser's
-      developer console logs an error naming the file.
+      shown as a placeholder, the other images still show, and the "Using
+      your images of *N* cards." count leaves it out.
 - [ ] After reloading the page, the images are gone and every card shows its
       placeholder.
 
@@ -196,16 +208,19 @@ Run [Setup](#setup) and one full game, including a win, in each browser.
 
 ## Look and Feel
 
-- [ ] The theme is red: the app bars' buttons, the **Play**, **Start**,
-      **Place** and **Play again** buttons, and the card back on the draw
-      pile.
+- [ ] The theme is red: the **Play**, **Start**, **Place** and **Play
+      again** buttons, the text of **Choose card images** and **Discard**,
+      and the card back on the draw pile.
 - [ ] Each category's placeholder cards have their own colour, and none is
       easily confused with the red card back.
 - [ ] The duplicate-name error is clearly an error, despite its red being
       close to the theme's.
 - [ ] The "Spoilt Supper" title on the home screen and the "Spoilt!"
-      callout use the Caprasimo font. Everything else, including the turn
-      heading and "*name* wins!", uses Fredoka.
+      callout use the Caprasimo font, a heavy, chunky display serif
+      ([specimen](https://fonts.google.com/specimen/Caprasimo)). Everything
+      else, including the turn heading and "*name* wins!", uses Fredoka, a
+      rounded sans-serif
+      ([specimen](https://fonts.google.com/specimen/Fredoka)).
 - [ ] Cards turn over when drawn from the draw pile, then move smoothly to
       their slot or the discard pile.
 
@@ -236,7 +251,8 @@ loaded, then Enter on "Enable accessibility".
       card.
 - [ ] After each play, the card played and then whose turn it is are read
       out, e.g. "*name* placed Fish Fingers. *name*'s turn".
-- [ ] The win is read out, e.g. "*name* wins!".
+- [ ] The win is read out with the card that won it, e.g. "*name* placed
+      Fish Fingers. *name* wins!".
 - [ ] Each slot on the plate is read with its category and card, or as
       empty.
 
