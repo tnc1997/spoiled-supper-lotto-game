@@ -16,6 +16,6 @@
   Render it to the app's PNG icons with tools/generate-icons.sh.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#ebddff"/>
-  <path fill="#4f3d74" d="M244 220H220V136H196v84H172V136H148v84c0 25.44 19.92 46.08 45 47.64V376h30v-108.36C248.08 266.08 268 245.44 268 220V136h-24v84zm60-36v96h30v96H364V136c-33.12 0-60 26.88-60 48z"/>
+  <rect width="512" height="512" fill="#dc3128"/>
+  <path fill="#fffbff" d="M244 220H220V136H196v84H172V136H148v84c0 25.44 19.92 46.08 45 47.64V376h30v-108.36C248.08 266.08 268 245.44 268 220V136h-24v84zm60-36v96h30v96H364V136c-33.12 0-60 26.88-60 48z"/>
 </svg>
