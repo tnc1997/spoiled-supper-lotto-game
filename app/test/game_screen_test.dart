@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Table;
 import 'package:spoilt_supper_lotto_game/action_log.dart';
 import 'package:spoilt_supper_lotto_game/card_frame.dart';
 import 'package:spoilt_supper_lotto_game/discard_pile.dart';
@@ -13,6 +13,7 @@ import 'package:spoilt_supper_lotto_game/game_notifier.dart';
 import 'package:spoilt_supper_lotto_game/game_scope.dart';
 import 'package:spoilt_supper_lotto_game/game_screen.dart';
 import 'package:spoilt_supper_lotto_game/plate.dart';
+import 'package:spoilt_supper_lotto_game/table.dart';
 
 void main() {
   group(
@@ -414,6 +415,29 @@ void main() {
             tester.getRect(find.byType(DrawPile)).bottom,
             lessThanOrEqualTo(actions.top),
           );
+
+          // The table is centred in the window, and grows until it fills
+          // the width or the height of the space left for it, between the
+          // action log and the drawn card's actions.
+          final table = tester.getRect(find.byType(Table));
+          final log = tester.getRect(find.byType(ActionLog));
+          final drawnCardActions = tester.getRect(
+            find.byType(DrawnCardActions),
+          );
+          final space = Rect.fromLTRB(
+            24,
+            log.bottom + 24,
+            1920 - 24,
+            drawnCardActions.top - 24,
+          );
+
+          expect(
+            min(space.width / table.width, space.height / table.height),
+            moreOrLessEquals(1),
+          );
+          for (final rect in [heading, log, table, drawnCardActions]) {
+            expect(rect.center.dx, moreOrLessEquals(1920 / 2));
+          }
         },
       );
 

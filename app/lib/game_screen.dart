@@ -79,60 +79,66 @@ class _GameScreenState extends State<GameScreen> {
         appBar: AppBar(title: const Text('Pass & Play')),
         body: Padding(
           padding: const EdgeInsets.all(24),
-          child: Builder(
-            builder: (context) {
-              final notifier = GameScope.of(context);
-              final game = notifier.game;
-              final player = game.currentPlayer;
-              final lastPlayedCard = notifier.playedCards.lastOrNull;
+          // Takes the full width of the body, whose width is loose, so that
+          // the column's children are centred in the window, rather than the
+          // column shrinking to its widest child at the window's left.
+          child: SizedBox(
+            width: double.infinity,
+            child: Builder(
+              builder: (context) {
+                final notifier = GameScope.of(context);
+                final game = notifier.game;
+                final player = game.currentPlayer;
+                final lastPlayedCard = notifier.playedCards.lastOrNull;
 
-              return Column(
-                spacing: 24,
-                children: [
-                  // Announces each card played, then whose turn it is, or
-                  // who has won, to a screen reader, in one live region,
-                  // since a screen reader may only hear the last of two live
-                  // regions that change at once. The card played is part of
-                  // the heading, for the same reason.
-                  Semantics(
-                    liveRegion: true,
-                    label: lastPlayedCard == null
-                        ? null
-                        : '${lastPlayedCard.description}.',
-                    child: Heading(
-                      game.isGameOver
-                          ? '${player.name} wins!'
-                          : "${player.name}'s turn",
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                  ),
-                  const ActionLog(),
-                  // Scales the plate and piles together to fill the space
-                  // left, growing them on large screens and shrinking them,
-                  // rather than overflowing, on small ones, so that the
-                  // piles' cards stay the size of the plate's.
-                  Expanded(
-                    child: FittedBox(
-                      child: Table(
-                        player: player,
-                        plateKey: _plateKey,
-                        discardPileKey: _discardPileKey,
+                return Column(
+                  spacing: 24,
+                  children: [
+                    // Announces each card played, then whose turn it is, or
+                    // who has won, to a screen reader, in one live region,
+                    // since a screen reader may only hear the last of two live
+                    // regions that change at once. The card played is part of
+                    // the heading, for the same reason.
+                    Semantics(
+                      liveRegion: true,
+                      label: lastPlayedCard == null
+                          ? null
+                          : '${lastPlayedCard.description}.',
+                      child: Heading(
+                        game.isGameOver
+                            ? '${player.name} wins!'
+                            : "${player.name}'s turn",
+                        style: Theme.of(context).textTheme.headlineSmall,
                       ),
                     ),
-                  ),
-                  // Keeps the drawn card's actions, or once a player has
-                  // won the play again button, full size, below the table,
-                  // so that they're easy to tap.
-                  if (game.isGameOver)
-                    FilledButton(
-                      onPressed: widget.onPlayAgain,
-                      child: const Text('Play again'),
-                    )
-                  else
-                    const DrawnCardActions(),
-                ],
-              );
-            },
+                    const ActionLog(),
+                    // Scales the plate and piles together to fill the space
+                    // left, growing them on large screens and shrinking them,
+                    // rather than overflowing, on small ones, so that the
+                    // piles' cards stay the size of the plate's.
+                    Expanded(
+                      child: FittedBox(
+                        child: Table(
+                          player: player,
+                          plateKey: _plateKey,
+                          discardPileKey: _discardPileKey,
+                        ),
+                      ),
+                    ),
+                    // Keeps the drawn card's actions, or once a player has
+                    // won the play again button, full size, below the table,
+                    // so that they're easy to tap.
+                    if (game.isGameOver)
+                      FilledButton(
+                        onPressed: widget.onPlayAgain,
+                        child: const Text('Play again'),
+                      )
+                    else
+                      const DrawnCardActions(),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
