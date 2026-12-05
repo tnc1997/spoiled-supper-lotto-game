@@ -8,8 +8,10 @@ It still walks every rule path once, end to end, as a player would.
 
 ## Running the checklist
 
-1. Open a new issue titled `Quality assurance for vX.Y.Z`, and paste in
-   everything from [Setup](#setup) to the end of this file.
+1. Open the release milestone's `Quality assurance` issue
+   ([find it here](https://github.com/tnc1997/spoilt-supper-lotto-game/issues?q=is%3Aissue+in%3Atitle+%22Quality+assurance%22)),
+   and paste in everything from [Setup](#setup) to the end of this file,
+   below its description.
 2. Work through it against the deployed app at
    [spoiltsupper.thomasclark.app](https://spoiltsupper.thomasclark.app), or
    against a local release build (`flutter build web` in `app/`, then serve
