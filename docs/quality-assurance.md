@@ -18,8 +18,9 @@ It still walks every rule path once, end to end, as a player would.
    `app/build/web`), ticking each item as it passes.
 3. For each item that fails, open an issue describing what you did and what
    you saw, and link it from the run's issue.
-4. Close the run's issue once every item has passed, or has a linked issue
-   that's been agreed not to block the release.
+4. Close the run's issue once every item has passed or has a linked issue.
+   Add each linked issue that blocks the release to the release milestone,
+   so the milestone, not the run's issue, tracks it.
 
 Unless an item says otherwise, use Chrome at 1920×1080 with the browser zoom
 at 100%.
