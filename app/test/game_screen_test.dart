@@ -471,12 +471,44 @@ void main() {
                 .first,
           );
 
-          // The table keeps its natural size, with cards 120 pixels wide,
-          // at which a placeholder card's smallest text, 11 pixels on a
-          // card 100 pixels wide, is 13.2 pixels.
+          // The table stops shrinking at three quarters of its natural size,
+          // with cards 90 pixels wide, at which a placeholder card's name,
+          // 14 pixels on a card 100 pixels wide, is 12.6 pixels.
           expect(tester.takeException(), isNull);
-          expect(slot.width, moreOrLessEquals(120));
+          expect(slot.width, moreOrLessEquals(90));
           expect(pile.width, moreOrLessEquals(slot.width));
+        },
+      );
+
+      testWidgets(
+        'fits the table and the actions on a phone without scrolling',
+        (tester) async {
+          tester.view
+            ..physicalSize = const Size(360, 740)
+            ..devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+
+          await tester.pumpWidget(
+            const MaterialApp(home: GameScreen(playerNames: ['Sam', 'Alex'])),
+          );
+
+          // The table, shrunk to fit the width, only takes the height that
+          // it needs at that width, rather than the height that it would
+          // need at its minimum scale, so the drawn card's actions stay on
+          // screen.
+          final table = tester.getRect(find.byType(Table));
+          final actions = tester.getRect(find.byType(DrawnCardActions));
+
+          expect(tester.takeException(), isNull);
+          expect(table.width, moreOrLessEquals(360 - 2 * 24));
+          expect(actions.bottom, lessThanOrEqualTo(740 - 24));
+          expect(
+            tester
+                .state<ScrollableState>(find.byType(Scrollable))
+                .position
+                .maxScrollExtent,
+            0,
+          );
         },
       );
 
