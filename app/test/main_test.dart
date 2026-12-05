@@ -97,7 +97,9 @@ void main() {
           await tester.tap(find.widgetWithText(FilledButton, 'Start'));
           await tester.pumpAndSettle();
           final finishedGame = await playOut(tester);
-          await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
+          final playAgain = find.widgetWithText(FilledButton, 'Play again');
+          await tester.ensureVisible(playAgain);
+          await tester.tap(playAgain);
           await tester.pumpAndSettle();
 
           expect(find.byType(SetupScreen), findsOneWidget);

@@ -233,7 +233,9 @@ void main() {
         (tester) async {
           var calls = 0;
           await pumpFinishedGame(tester, onPlayAgain: () => calls++);
-          await tester.tap(find.widgetWithText(FilledButton, 'Play again'));
+          final button = find.widgetWithText(FilledButton, 'Play again');
+          await tester.ensureVisible(button);
+          await tester.tap(button);
 
           expect(calls, 1);
         },
@@ -438,6 +440,68 @@ void main() {
           for (final rect in [heading, log, table, drawnCardActions]) {
             expect(rect.center.dx, moreOrLessEquals(1920 / 2));
           }
+        },
+      );
+
+      testWidgets(
+        'keeps the cards readable in a short window, e.g. when zoomed in',
+        (tester) async {
+          // 1920×1080 at 200% browser zoom.
+          tester.view
+            ..physicalSize = const Size(960, 540)
+            ..devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+
+          await tester.pumpWidget(
+            const MaterialApp(home: GameScreen(playerNames: ['Sam', 'Alex'])),
+          );
+
+          final pile = tester.getRect(
+            find.descendant(
+              of: find.byType(DrawPile),
+              matching: find.byType(CardFrame),
+            ),
+          );
+          final slot = tester.getRect(
+            find
+                .descendant(
+                  of: find.byType(Plate),
+                  matching: find.byType(EmptySlot),
+                )
+                .first,
+          );
+
+          // The table stops shrinking with cards 90 pixels wide, at which a
+          // placeholder card's name, 14 pixels on a card 100 pixels wide, is
+          // 12.6 pixels.
+          expect(tester.takeException(), isNull);
+          expect(slot.width, moreOrLessEquals(90));
+          expect(pile.width, moreOrLessEquals(slot.width));
+        },
+      );
+
+      testWidgets(
+        "scrolls to what doesn't fit in a very short window",
+        (tester) async {
+          // 1920×1080 at 400% browser zoom.
+          tester.view
+            ..physicalSize = const Size(480, 270)
+            ..devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+
+          await tester.pumpWidget(
+            const MaterialApp(home: GameScreen(playerNames: ['Sam', 'Alex'])),
+          );
+
+          expect(tester.takeException(), isNull);
+
+          final actions = find.byType(DrawnCardActions);
+          expect(tester.getRect(actions).bottom, greaterThan(270));
+
+          await tester.ensureVisible(actions);
+          await tester.pumpAndSettle();
+
+          expect(tester.getRect(actions).bottom, lessThanOrEqualTo(270));
         },
       );
 

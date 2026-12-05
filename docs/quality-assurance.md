@@ -188,9 +188,12 @@ developer tools' device toolbar with a custom size.
 
 At every size:
 
-- [ ] Nothing overflows, is cut off or needs scrolling on the game screen.
-      The plate and piles grow to fill large windows, and their cards stay
-      the same size as each other.
+- [ ] Nothing overflows or is cut off on the game screen. The plate and
+      piles grow to fill large windows, and their cards stay the same size
+      as each other. In windows too short for the plate and piles at their
+      smallest readable size, about 800 pixels or less, e.g. at 1280×720
+      and 1366×768, the game screen scrolls instead of shrinking them
+      further; at larger sizes, it doesn't scroll.
 - [ ] The setup screen's fields stay a readable width, centred, rather than
       stretching across a wide window.
 - [ ] **Place**, **Discard** and **Play again** stay full size below the
@@ -202,8 +205,8 @@ And also:
       allows and back, reflows the layout without losing the game's state,
       including mid-animation.
 - [ ] At 1920×1080 with the browser zoom at 200%, everything is still
-      usable without horizontal scrolling, and the text on the cards is
-      still readable: at least as large as the action log's.
+      usable without horizontal scrolling, and the names on the cards are
+      still readable: at least 12 pixels. The game screen may scroll.
 
 ## Browsers
 

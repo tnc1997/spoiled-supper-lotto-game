@@ -44,6 +44,15 @@ class GameScreen extends StatefulWidget {
 
 /// The state of a [GameScreen], owning the game being played.
 class _GameScreenState extends State<GameScreen> {
+  /// The smallest height of the body, below which it scrolls rather than
+  /// shrinking the table further: the height at which, in a wide window,
+  /// the table's cards are 90 logical pixels wide, and a placeholder
+  /// card's name, 14 logical pixels on a card 100 wide, 12.6.
+  static const _minimumBodyHeight = 745.0;
+
+  /// The padding around the body.
+  static const _padding = EdgeInsets.all(24);
+
   late final GameNotifier _notifier;
 
   /// The key of the plate, so that the drawn card can find its slot on it.
@@ -77,21 +86,27 @@ class _GameScreenState extends State<GameScreen> {
       notifier: _notifier,
       child: Scaffold(
         appBar: AppBar(title: const Text('Pass & Play')),
-        body: Padding(
-          padding: const EdgeInsets.all(24),
-          // Takes the full width of the body, whose width is loose, so that
-          // the column's children are centred in the window, rather than the
-          // column shrinking to its widest child at the window's left.
-          child: SizedBox(
-            width: double.infinity,
-            child: Builder(
-              builder: (context) {
-                final notifier = GameScope.of(context);
-                final game = notifier.game;
-                final player = game.currentPlayer;
-                final lastPlayedCard = notifier.playedCards.lastOrNull;
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final notifier = GameScope.of(context);
+            final game = notifier.game;
+            final player = game.currentPlayer;
+            final lastPlayedCard = notifier.playedCards.lastOrNull;
 
-                return Column(
+            // Scrolls the body when it's shorter than its minimum height,
+            // e.g. when the browser is zoomed in, rather than shrinking the
+            // table until it's unreadable or overflowing.
+            return SingleChildScrollView(
+              padding: _padding,
+              // Takes the full width of the body, whose width is loose, so
+              // that the column's children are centred in the window, rather
+              // than the column shrinking to its widest child at the window's
+              // left.
+              child: SizedBox(
+                width: double.infinity,
+                height: max(constraints.maxHeight, _minimumBodyHeight) -
+                    _padding.vertical,
+                child: Column(
                   spacing: 24,
                   children: [
                     // Announces each card played, then whose turn it is, or
@@ -136,10 +151,10 @@ class _GameScreenState extends State<GameScreen> {
                     else
                       const DrawnCardActions(),
                   ],
-                );
-              },
-            ),
-          ),
+                ),
+              ),
+            );
+          },
         ),
       ),
     );
