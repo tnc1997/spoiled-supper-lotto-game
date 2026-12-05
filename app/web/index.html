@@ -31,26 +31,8 @@
 
   <title>Spoilt Supper</title>
   <link rel="manifest" href="manifest.json">
-
-  <!--
-    The page shares the splash screen's background, set here rather than in
-    flutter_bootstrap.js so that it applies from the first paint, with no
-    white page while that script loads, and so that nothing flashes if the
-    splash is removed a moment before the app's first frame.
-
-    The background is the theme's primary container colour, from
-    `ColorScheme.fromSeed` in app/lib/main.dart, as are the splash's
-    background in flutter_bootstrap.js, the background in
-    app/assets/icon/icon.svg and the colours in manifest.json. Keep them in
-    step.
-  -->
-  <style>
-    body {
-      background-color: #DC3128;
-    }
-  </style>
 </head>
-<body>
+<body style="background-color: #DC3128">
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
