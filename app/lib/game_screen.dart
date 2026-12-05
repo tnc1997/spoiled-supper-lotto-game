@@ -50,6 +50,9 @@ class _GameScreenState extends State<GameScreen> {
   /// card's name, 14 logical pixels on a card 100 wide, 12.6.
   static const _minimumBodyHeight = 745.0;
 
+  /// The padding around the body.
+  static const _padding = EdgeInsets.all(24);
+
   late final GameNotifier _notifier;
 
   /// The key of the plate, so that the drawn card can find its slot on it.
@@ -94,14 +97,15 @@ class _GameScreenState extends State<GameScreen> {
             // e.g. when the browser is zoomed in, rather than shrinking the
             // table until it's unreadable or overflowing.
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
+              padding: _padding,
               // Takes the full width of the body, whose width is loose, so
               // that the column's children are centred in the window, rather
               // than the column shrinking to its widest child at the window's
               // left.
               child: SizedBox(
                 width: double.infinity,
-                height: max(constraints.maxHeight, _minimumBodyHeight) - 2 * 24,
+                height: max(constraints.maxHeight, _minimumBodyHeight) -
+                    _padding.vertical,
                 child: Column(
                   spacing: 24,
                   children: [
